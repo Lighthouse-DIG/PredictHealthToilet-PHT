@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: normalize_data
+display_name: Normalize Data
+version: 1
+type: command
+description: Cleans the sample dataset, encodes categoricals, and normalizes all numeric features.
+inputs:
+  full_data_df:
+    type: uri_file
+  target_column:
+    type: string
+  scaling_strategy:
+    type: string
+    enum:
+      - standard
+      - minmax
+      - robust
+    default: standard
+outputs:
+  processed_full_data:
+    type: uri_file
+code: ../../preprocessing
+environment:
+  build:
+    path: ../../../docker-context/poblational
+command: >-
+  python normalize.py
+  --full_data_df ${{inputs.full_data_df}}
+  --target_column ${{inputs.target_column}}
+  --scaling_strategy ${{inputs.scaling_strategy}}
+  --processed_full_data ${{outputs.processed_full_data}}

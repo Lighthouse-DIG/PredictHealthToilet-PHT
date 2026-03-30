@@ -1,0 +1,5 @@
+ALTER TABLE events ADD COLUMN meta JSONB NULL;
+
+UPDATE events SET meta = '{}' WHERE meta IS NULL;
+
+ALTER TABLE events ALTER COLUMN meta SET NOT NULL;

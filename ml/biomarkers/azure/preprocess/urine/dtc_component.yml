@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: dtc
+display_name: DTC
+version: 5
+type: command
+description: Computes DTC.
+inputs:
+  statistic_features_file:
+    type: uri_file
+  target_column:
+    type: string
+outputs:
+  dtc_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m urine.dtc
+  --input_statistic_features_file ${{inputs.statistic_features_file}}
+  --target_column ${{inputs.target_column}}
+  --output_dtc_path ${{outputs.dtc_file}}

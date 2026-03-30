@@ -1,0 +1,26 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: convert_hri_to_pivot_table
+display_name: Convert HRI to pivot table
+version: 1
+type: command
+description: Converts the HRI dataset into a pivot table format suitable for analysis.
+inputs:
+  input_data_folder:
+    type: uri_folder
+  parameter_to_analyze:
+    type: string
+  metric_columns:
+    type: string
+outputs:
+  output_pivot_table_file:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.HRI.create_pivot_table
+  --input_folder ${{inputs.input_data_folder}}
+  --parameter_to_analyze ${{inputs.parameter_to_analyze}}
+  --metric_columns ${{inputs.metric_columns}}
+  --output_file ${{outputs.output_pivot_table_file}}

@@ -1,0 +1,38 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: split_train_test
+display_name: Train/Test Split
+version: 4
+type: command
+description: Splits the normalized dataset into training and test CSV artifacts for later pipeline stages.
+inputs:
+  processed_full_data:
+    type: uri_file
+  target_column:
+    type: string
+  train_fraction:
+    type: number
+    default: 0.8
+  random_seed:
+    type: integer
+    default: 42
+  shuffle:
+    type: boolean
+    default: true
+outputs:
+  train_data:
+    type: uri_file
+  test_data:
+    type: uri_file
+code: ../../models
+environment:
+  build:
+    path: ../../../docker-context/without_tensorflow
+command: >-
+  python train_test_split.py
+  --processed_full_data ${{inputs.processed_full_data}}
+  --target_column ${{inputs.target_column}}
+  --train_data ${{outputs.train_data}}
+  --test_data ${{outputs.test_data}}
+  --train_fraction ${{inputs.train_fraction}}
+  --random_seed ${{inputs.random_seed}}
+  --shuffle ${{inputs.shuffle}}

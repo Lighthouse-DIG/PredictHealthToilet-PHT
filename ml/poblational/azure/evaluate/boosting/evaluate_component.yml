@@ -1,0 +1,41 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: eval
+version: 1
+display_name: Eval
+type: command
+inputs:
+  train_data:
+    type: uri_file
+  target_column:
+    type: string
+  model_input_folder:
+    type: uri_folder
+  model_name: 
+    type: string
+    default: "model_boosting.joblib"
+  eval_metric:
+    type: string
+    default: "mae"
+  deltas:
+    type: string
+    default: "2,3,4"
+outputs:
+  eval_output:
+    type: uri_folder
+
+# If a simple environment wants to be used:
+# environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+environment:
+  build:
+    path: ../../../../docker-context/poblational
+
+code: ../../../models/boosting
+command: >-
+  python -m evaluation.evaluate
+  --train_data ${{inputs.train_data}}
+  --target_column ${{inputs.target_column}}
+  --model_input_folder ${{inputs.model_input_folder}}
+  --model_name ${{inputs.model_name}}
+  --eval_metric ${{inputs.eval_metric}}
+  --deltas ${{inputs.deltas}}
+  --eval_output ${{outputs.eval_output}}

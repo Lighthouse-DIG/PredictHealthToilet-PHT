@@ -1,0 +1,6 @@
+CREATE TABLE events (
+    id UUID PRIMARY KEY,
+    type VARCHAR(255) NOT NULL,
+    occurred_on TIMESTAMP WITH TIME ZONE NOT NULL,
+    attributes JSONB NOT NULL
+);

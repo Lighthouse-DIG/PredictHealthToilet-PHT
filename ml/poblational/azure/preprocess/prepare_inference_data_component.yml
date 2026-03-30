@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: prepare_inference_data
+display_name: Prepare Inference Data
+version: 2
+type: command
+description: Computes population-normalized census features.
+inputs:
+  inference_full_data_df:
+    type: uri_file
+outputs:
+  processed_inference_full_data:
+    type: uri_file
+code: ../../preprocessing
+environment:
+  build:
+    path: ../../../docker-context/poblational
+command: >-
+  python prepare_inference_data.py
+  --inference_full_data_df ${{inputs.inference_full_data_df}}
+  --processed_inference_full_data ${{outputs.processed_inference_full_data}}

@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: transform_climate_data
+display_name: Climate data transformation
+version: 2
+type: command
+description: Prepare the climate dataset according to the required structure and variables for analysis
+inputs:
+  input_climate_data_folder:
+    type: uri_folder
+  climate_parameter_to_analyze:
+    type: string
+  weather_station_codes_table:
+    type: uri_file
+  climate_inference_table:
+    type: uri_file
+  output_folder:
+    type: uri_folder
+outputs:
+  weekly_climate_inference_data:
+    type: uri_file
+code: ../../../../../inference
+environment:
+  build:
+    path: ../../../../../../docker-context/poblational
+command: >-
+  python -m preprocessing.climate.transform_climate_data
+  --input_climate_data_folder ${{inputs.input_climate_data_folder}}
+  --climate_parameter_to_analyze ${{inputs.climate_parameter_to_analyze}}
+  --weather_station_codes_table ${{inputs.weather_station_codes_table}}
+  --climate_inference_table ${{inputs.climate_inference_table}}
+  --output_file ${{outputs.weekly_climate_inference_data}}

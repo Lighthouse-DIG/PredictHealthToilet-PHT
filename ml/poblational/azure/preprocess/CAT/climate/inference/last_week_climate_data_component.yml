@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: last_week_climate_data
+display_name: Last week XEMA climate data
+version: 2
+type: command
+description: Get the last week XEMA climate data.
+inputs:
+  input_climate_data_folder:
+    type: uri_folder
+  climate_parameter_to_analyze:
+    type: string
+outputs:
+  output_folder:
+    type: uri_folder
+code: ../../../../../inference
+environment:
+  build:
+    path: ../../../../../../docker-context/poblational
+command: >-
+  python -m preprocessing.climate.get_last_week_climate_data
+  --input_climate_data_folder ${{inputs.input_climate_data_folder}}
+  --climate_parameter_to_analyze ${{inputs.climate_parameter_to_analyze}}
+  --updated_climate_folder ${{outputs.output_folder}}

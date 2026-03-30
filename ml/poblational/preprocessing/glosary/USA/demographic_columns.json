@@ -1,0 +1,30 @@
+{
+    "census": {
+        "DP05_0001E": "int",
+        "DP05_0002E": "int",
+        "DP05_0003E": "int",
+        "DP05_0005E": "int",
+        "DP05_0006E": "int",
+        "DP05_0007E": "int",
+        "DP05_0008E": "int",
+        "DP05_0009E": "int",
+        "DP05_0010E": "int",
+        "DP05_0011E": "int",
+        "DP05_0012E": "int",
+        "DP05_0013E": "int",
+        "DP05_0014E": "int",
+        "DP05_0015E": "int",
+        "DP05_0016E": "int",
+        "DP05_0017E": "int",
+        "DP05_0026E": "int",
+        "DP05_0027E": "int",
+        "DP05_0030E": "int",
+        "DP05_0031E": "int"
+    },
+    "economical": {
+        "agriculture": "int",
+        "construction": "int",
+        "industry": "int",
+        "services": "int"
+    }
+}

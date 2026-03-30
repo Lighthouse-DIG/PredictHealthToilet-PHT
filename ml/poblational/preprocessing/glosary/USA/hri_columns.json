@@ -1,0 +1,7 @@
+{
+    "total_hri": {
+    },
+    "generated_columns": {
+        "weekly_county_tot_hri_agg": "int"
+    }
+}

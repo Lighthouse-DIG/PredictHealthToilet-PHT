@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS population_dehydration_explanations CASCADE;
+DROP INDEX IF EXISTS idx_population_dehydration_createdat_year;
+DROP INDEX IF EXISTS idx_population_dehydration_createdat_quarter;
+DROP INDEX IF EXISTS idx_population_dehydration_createdat_month;
+DROP INDEX IF EXISTS idx_population_dehydration_createdat_week;
+DROP TABLE IF EXISTS population_dehydration CASCADE;
+DROP TABLE IF EXISTS dehydration_state_explanations CASCADE;
+DROP INDEX IF EXISTS idx_dehydration_states_patientid_createdat_year;
+DROP INDEX IF EXISTS idx_dehydration_states_patientid_createdat_quarter;
+DROP INDEX IF EXISTS idx_dehydration_states_patientid_createdat_month;
+DROP INDEX IF EXISTS idx_dehydration_states_patientid_createdat_week;
+DROP TABLE IF EXISTS dehydration_states CASCADE;

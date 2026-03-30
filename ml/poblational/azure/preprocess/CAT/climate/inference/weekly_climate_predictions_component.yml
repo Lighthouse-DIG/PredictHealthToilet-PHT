@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: weekly_climate_predictions
+display_name: Weekly AEMET climate predictions
+version: 2
+type: command
+description: Get the weekly AEMET climate predictions dataset.
+inputs:
+  input_geographic_data_folder:
+    type: uri_folder
+  parameter_to_analyze:
+    type: string
+outputs:
+  df_climate_inference:
+    type: uri_file
+code: ../../../../../inference
+environment:
+  build:
+    path: ../../../../../../docker-context/poblational
+command: >-
+  python -m preprocessing.climate.get_weekly_climate_predictions
+  --input_geographic_data_folder ${{inputs.input_geographic_data_folder}}
+  --parameter_to_analyze ${{inputs.parameter_to_analyze}}
+  --output_file ${{outputs.df_climate_inference}}

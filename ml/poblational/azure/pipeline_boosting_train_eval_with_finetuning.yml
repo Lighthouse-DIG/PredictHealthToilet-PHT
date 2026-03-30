@@ -1,0 +1,175 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: pipeline_boosting_train_eval_with_finetuning
+description: Train-score-eval with finetuning pipeline with local pipeline components
+inputs:
+  # -------- Constants ---------
+  environment: pro
+  model_name: "model_best_boosting"
+  target_column: weekly_county_tot_hri_agg
+
+  # -------- Filter months ---------
+  start_month: 6
+  end_month: 9
+
+  # Boosting params
+  n_trials: 500
+  random_state: 42
+  severity_quantile: 0.90
+  underprediction_lambda: 2
+  selection_mode: "mean_plus_std"
+  stability_alpha: 0.2
+  objective: "tweedie"
+  tweedie_variance_power: 1.2
+  n_estimators: "200,300,400,500,600,700,800,1200,1600,2000"
+  max_depth: "3,4,5,6,7,8"
+  learning_rate: "0.01,0.1"
+  num_leaves: "7,15,31,63,127"
+  min_child_samples: "10,20,30,50,80,120"
+  reg_alpha: "1e-3,1.0"
+  reg_lambda: "1e-2,10.0"
+  subsample: "0.6,1.0"
+  colsample_bytree: "0.6,1.0"
+  max_bin: "127,255,511"
+  scaler_x: "None"
+
+  # Evaluation
+  eval_metric: "mae"
+  deltas: "2,3,4"
+
+  # Model register
+  model_type: "custom"
+  model_version: "2"
+
+  # -------- Raw Data Folders/Files ---------
+  ####### USA folders #######
+  usa_hri_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/USA/HRI/
+  usa_demographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/USA/demographic/
+  usa_climate_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/USA/climate/
+  ####### CAT folders #######
+  cat_hri_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/HRI/
+  cat_geographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/geographic/
+  cat_demographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/demographic/
+  cat_climate_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/climate/
+  #############################
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+    mode: upload
+  preprocessed_data_folder:
+    type: uri_folder
+    mode: rw_mount # <-- faster for large outputs, supported on most Azure ML compute clusters (not on all targets)
+                   #     If not supported, fall back to upload
+  trained_model_folder:
+    type: uri_folder
+    mode: upload
+  scoring_report_folder:
+    type: uri_folder
+    mode: upload
+  evaluation_report_folder:
+    type: uri_folder
+    mode: upload
+jobs:
+  preprocess_job:
+    type: pipeline
+    component: ./preprocess/preprocess_pipeline.yml
+    inputs:
+      usa_hri_data_folder: ${{parent.inputs.usa_hri_data_folder}}
+      usa_demographic_data_folder: ${{parent.inputs.usa_demographic_data_folder}}
+      usa_climate_data_folder: ${{parent.inputs.usa_climate_data_folder}}
+      cat_hri_data_folder: ${{parent.inputs.cat_hri_data_folder}}
+      cat_demographic_data_folder: ${{parent.inputs.cat_demographic_data_folder}}
+      cat_geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+      cat_climate_data_folder: ${{parent.inputs.cat_climate_data_folder}}
+      target_column: ${{parent.inputs.target_column}}
+    outputs:
+      preprocessed_data_folder: ${{parent.outputs.preprocessed_data_folder}}
+      data_quality_report_folder: ${{parent.outputs.data_quality_report_folder}}
+
+  feature_engineering_job:
+    type: pipeline
+    component: ./feature_engineering/boosting/feature_engineering_pipeline.yml
+    inputs:
+      processed_usa_full_data: ${{parent.jobs.preprocess_job.outputs.processed_usa_full_data }}
+      processed_cat_full_data: ${{parent.jobs.preprocess_job.outputs.processed_cat_full_data }}
+      start_month: ${{parent.inputs.start_month}}
+      end_month: ${{parent.inputs.end_month}}
+    # outputs:
+    #   usa_train_data: ${{parent.outputs.usa_train_data}}
+    #   cat_test_data: ${{parent.outputs.cat_test_data}}
+  
+  finetuning_job:
+    type: pipeline
+    component: ./finetuning/boosting/finetuning_pipeline.yml
+    inputs:
+      train_data: ${{parent.jobs.feature_engineering_job.outputs.usa_train_data }}
+      target_column: ${{parent.inputs.target_column}}
+      eval_metric: ${{parent.inputs.eval_metric}}
+      model_name: ${{parent.inputs.model_name}}
+      # finetuning
+      n_trials: ${{parent.inputs.n_trials}}
+      random_state: ${{parent.inputs.random_state}}
+      severity_quantile: ${{parent.inputs.severity_quantile}}
+      underprediction_lambda: ${{parent.inputs.underprediction_lambda}}
+      selection_mode: ${{parent.inputs.selection_mode}}
+      stability_alpha: ${{parent.inputs.stability_alpha}}
+      objective: ${{parent.inputs.objective}}
+      tweedie_variance_power: ${{parent.inputs.tweedie_variance_power}}
+      n_estimators: ${{parent.inputs.n_estimators}}
+      max_depth: ${{parent.inputs.max_depth}}
+      learning_rate: ${{parent.inputs.learning_rate}}
+      num_leaves: ${{parent.inputs.num_leaves}}
+      min_child_samples: ${{parent.inputs.min_child_samples}}
+      reg_alpha: ${{parent.inputs.reg_alpha}}
+      reg_lambda: ${{parent.inputs.reg_lambda}}
+      subsample: ${{parent.inputs.subsample}}
+      colsample_bytree: ${{parent.inputs.colsample_bytree}}
+      max_bin: ${{parent.inputs.max_bin}}
+      scaler_x: ${{parent.inputs.scaler_x}}
+      deltas: ${{parent.inputs.deltas}}
+      # Model type
+      model_version: ${{parent.inputs.model_version}}
+      model_type: ${{parent.inputs.model_type}}
+      # Entorno
+      environment: ${{parent.inputs.environment}}
+    outputs:
+      model_output_folder: ${{parent.outputs.trained_model_folder}}
+
+  evaluate_job:
+    type: pipeline
+    component: ./evaluate/boosting/evaluate_pipeline.yml
+    inputs:
+      train_data: ${{parent.jobs.feature_engineering_job.outputs.usa_train_data }}
+      target_column: ${{parent.inputs.target_column}}
+      model_input_folder: ${{parent.jobs.finetuning_job.outputs.model_output_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      eval_metric: ${{parent.inputs.eval_metric}}
+      deltas: ${{parent.inputs.deltas}}
+    outputs:
+      eval_output: ${{parent.outputs.evaluation_report_folder}}
+
+  score_job:
+    type: pipeline
+    component: ./score/boosting/score_pipeline.yml
+    inputs:
+      test_data: ${{parent.jobs.feature_engineering_job.outputs.cat_test_data }}
+      target_column: ${{parent.inputs.target_column}}
+      model_input_folder: ${{parent.jobs.finetuning_job.outputs.model_output_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      deltas: ${{parent.inputs.deltas}}
+    outputs:
+      scoring_report_folder: ${{parent.outputs.scoring_report_folder}}

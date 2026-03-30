@@ -1,0 +1,27 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: filter_demographic_table
+display_name: Format Demographic Table
+version: 1
+type: command
+description: Formats and processes demographic data files to retain only relevant columns and formats.
+inputs:
+  input_data_folder:
+    type: uri_folder
+  parameter_to_analyze:
+    type: string
+  perform_prefilter:
+    type: boolean
+    default: false
+outputs:
+  output_filtered_table_file:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.demographic.format_table
+  --input_folder ${{inputs.input_data_folder}}
+  --parameter_to_analyze ${{inputs.parameter_to_analyze}}
+  --perform_prefilter ${{inputs.perform_prefilter}}
+  --output_file ${{outputs.output_filtered_table_file}}

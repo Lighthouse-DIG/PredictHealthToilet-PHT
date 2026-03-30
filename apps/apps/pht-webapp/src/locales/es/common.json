@@ -1,0 +1,740 @@
+{
+  "regions": {
+    "catalonia": "Cataluña"
+  },
+  "activity": {
+    "NONE": "No he hecho actividad física hoy",
+    "WALKING_LIGHT": "Paseo corto (menos de 30 minutos)",
+    "WALKING_LONG": "Paseo largo (más de 30 minutos)",
+    "STRENGTH_TRAINING": "Ejercicios de fuerza suaves",
+    "CARDIO_MODERATE": "Ejercicio moderado (bicicleta, baile, etc.)",
+    "CARDIO_INTENSE": "Ejercicio intenso",
+    "SPORT_TEAM": "Deportes en equipo (fútbol, baloncesto, etc.)",
+    "ENDURANCE": "Actividades de resistencia (ejercicio prolongado)",
+    "OUTDOOR_WORK": "Trabajo físico al aire libre (jardinería, huerto, etc.)",
+    "SWIMMING": "Natación o ejercicios en el agua",
+    "HOT_YOGA_SAUNA": "Yoga con calor, sauna o actividades con mucho calor",
+    "OTHER": "Otra actividad física"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "save": "Guardar",
+    "saveChanges": "Guardar cambios",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "create": "Crear",
+    "update": "Actualizar",
+    "confirm": "Confirmar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "submit": "Enviar",
+    "close": "Cerrar",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "noData": "No hay datos disponibles",
+    "error": "Ha ocurrido un error",
+    "success": "Éxito",
+    "view": "Ver",
+    "details": "Detalles",
+    "yes": "Sí",
+    "no": "No",
+    "selectAll": "Seleccionar todo",
+    "clear": "Limpiar",
+    "sending": "Enviando...",
+    "version": "Versión"
+  },
+  "auth": {
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "email": "Correo electrónico",
+    "usernameOrEmail": "Usuario o Correo electrónico",
+    "password": "Contraseña",
+    "welcomeBack": "Bienvenido de nuevo",
+    "selectRole": "Selecciona tu rol para continuar",
+    "signingIn": "Iniciando sesión...",
+    "demoCredentials": "Las credenciales de demo están pre-rellenadas. Haz clic en Iniciar sesión para continuar.",
+    "errorMissingFields": "Introduce usuario y contraseña.",
+    "errorLogin": "Error al iniciar sesión. Inténtalo de nuevo."
+  },
+  "roles": {
+    "patient": "Paciente",
+    "practitioner": "Cuidador",
+    "admin": "Administrador",
+    "patientView": "Vista Paciente",
+    "practitionerView": "Vista Cuidador",
+    "adminView": "Vista Administrador",
+    "patientDesc": "Ver tus datos de salud y estado de hidratación",
+    "practitionerDesc": "Monitorizar y gestionar tus pacientes",
+    "adminDesc": "Gestionar usuarios y configuración del sistema"
+  },
+  "header": {
+    "appName": "WeShareCare",
+    "tagline": "Predicción de Riesgo de Deshidratación"
+  },
+  "patient": {
+    "dashboard": {
+      "title": "Panel del Paciente",
+      "greeting": "Hola, {{name}}",
+      "todayStatus": "Estado de Hoy",
+      "tabYourHealth": "Mi Salud",
+      "tabYourArea": "Mi Ubicación"
+    },
+    "hydration": {
+      "title": "Estado de Hidratación",
+      "status": "Estado",
+      "risk": "Probabilidad de Riesgo",
+      "recommendation": "Recomendación",
+      "lastUpdate": "Última actualización",
+      "optimal": "Óptimo",
+      "adequate": "Adecuado",
+      "mild": "Deshidratación Leve",
+      "moderate": "Deshidratación Moderada",
+      "severe": "Deshidratación Severa",
+      "messages": {
+        "optimal": "Tus niveles de hidratación son excelentes. ¡Sigue así!",
+        "mild": "Deshidratación leve detectada. Por favor, aumenta la ingesta de agua.",
+        "moderate": "Riesgo de deshidratación moderada. Aumenta la ingesta de líquidos inmediatamente.",
+        "severe": "Deshidratación severa detectada. Busca atención médica inmediata."
+      }
+    },
+    "hydrationState": {
+      "title": "Estado de Hidratación",
+      "explanation": "¿Por qué estoy en este estado?",
+      "recommendation": "Recomendación personalizada",
+      "disclaimer": "Basado en tu perfil de salud",
+      "disclaimerFull": "Este estado se calcula en base a tus datos de salud, actividad y condiciones médicas. Las recomendaciones están personalizadas para ti.",
+      "stateLabels": {
+        "E0": "Óptimo",
+        "E1": "Señales leves",
+        "E2": "Atención",
+        "E3": "Alerta",
+        "E4": "Recuperación"
+      },
+      "legendLabels": {
+        "E0": "Saludable",
+        "E1": "Cambios leves",
+        "E2": "Requiere atención",
+        "E3": "Riesgo alto",
+        "E4": "Recuperación"
+      },
+      "messages": {
+        "E0": [
+          "💧 Todo va bien",
+          "💪🏼 ¡Buen trabajo, sigue así!",
+          "✨ Tu hidratación está perfecta"
+        ],
+        "E1": [
+          "🌤️ Pequeñas señales, buen momento para cuidarte",
+          "💡 Un poco más de agua no vendría mal",
+          "🌱 Presta atención a tu cuerpo"
+        ],
+        "E2": [
+          "⚠️ Tu cuerpo necesita un poco más de atención",
+          "🔔 Es momento de hidratarse",
+          "💦 Tu cuerpo te pide más líquidos"
+        ],
+        "E3": [
+          "🚨 Es importante actuar ahora",
+          "⛑️ Tu salud requiere atención inmediata",
+          "🆘 Hidrátate y descansa cuanto antes"
+        ],
+        "E4": [
+          "🌱 Estás en fase de recuperación",
+          "🔄 Tu cuerpo se está equilibrando",
+          "💚 Poco a poco volviendo a la normalidad"
+        ]
+      },
+      "noData": "El estado de hidratación no está disponible todavía.",
+      "defaultExplanations": {
+        "E0": "Tu hidratación está en un rango saludable.",
+        "E1": "Pueden existir signos leves de deshidratación.",
+        "E2": "Algunos indicadores sugieren que conviene prestar atención a la hidratación.",
+        "E3": "Tu cuerpo muestra signos de deshidratación que conviene abordar.",
+        "E4": "Fase de recuperación; sigue las recomendaciones de hidratación."
+      },
+      "defaultRecommendations": {
+        "E0": "Mantén tus hábitos actuales.",
+        "E1": "Considera aumentar la ingesta de líquidos.",
+        "E2": "Prioriza la hidratación y el descanso.",
+        "E3": "Rehidrátate y reduce la actividad; busca atención si los síntomas persisten.",
+        "E4": "Continúa con la rehidratación según las indicaciones."
+      }
+    },
+    "biomarkers": {
+      "title": "Seguimiento de Biomarcadores",
+      "selectBiomarker": "Seleccionar biomarcador",
+      "allBiomarkers": "Todos los Biomarcadores",
+      "selected": "seleccionados",
+      "timeRange": "Rango temporal",
+      "week": "Semana",
+      "month": "Mes",
+      "year": "Año",
+      "currentValue": "Valor Actual",
+      "normalRange": "Rango normal",
+      "normalizedView": "Comparación normalizada (pasa el cursor para ver valores reales)",
+      "chartLow": "Bajo",
+      "chartMid": "Med",
+      "chartHigh": "Alto",
+      "perVoidLabel": "Por micción",
+      "trend": {
+        "up": "Tendencia al alza",
+        "down": "Tendencia a la baja",
+        "stable": "Estable"
+      },
+      "noBiomarkers": "No hay datos de biomarcadores disponibles",
+      "descriptions": {
+        "conductividad": "Mide la capacidad de la orina para conducir la electricidad, reflejando la cantidad de sales y minerales presentes. Puede ayudar a valorar tu nivel de hidratación.",
+        "volumen": "La cantidad total de orina producida. Un volumen adecuado indica que estás bebiendo suficientes líquidos a lo largo del día.",
+        "usg": "La densidad específica de la orina muestra lo concentrada que está. Valores altos pueden indicar deshidratación, mientras que valores bajos pueden indicar buena hidratación.",
+        "flujometria": "Mide la velocidad del flujo de orina. Ayuda a detectar posibles problemas en las vías urinarias y a valorar la función vesical.",
+        "hematuria": "Detecta la presencia de sangre en la orina. Idealmente este valor debería ser cero. Si aparece sangre, es importante consultar a tu médico.",
+        "ph": "Indica lo ácida o alcalina que es tu orina. Un pH equilibrado es señal de buen funcionamiento del organismo.",
+        "colorimetria": "Evalúa el color de la orina en una escala. Tonos más claros suelen indicar buena hidratación, mientras que tonos más oscuros pueden sugerir que necesitas beber más agua.",
+        "scoreHidratacion": "Una puntuación global que combina varios indicadores para darte una visión clara de tu nivel general de hidratación."
+      },
+      "types": {
+        "usg": "USG",
+        "conductividad": "Conductividad",
+        "volumen": "Volumen",
+        "flujometria": "Flujometría",
+        "hematuria": "Hematuria",
+        "ph": "pH",
+        "colorimetria": "Colorimetría",
+        "scoreHidratacion": "Score de Hidratación"
+      },
+      "ph": {
+        "acid": "Ácido",
+        "neutral": "Neutro",
+        "basic": "Básico"
+      }
+    },
+    "dailyProfile": {
+      "title": "Perfil Diario",
+      "completed": "Ver respuestas de hoy",
+      "notCompleted": "No completado hoy",
+      "modalTitle": "Control de Salud Diario",
+      "todaysProfile": "Perfil de Hoy",
+      "submittedAt": "Enviado a las",
+      "lockedMessage": "Las respuestas de hoy están bloqueadas y no se pueden cambiar.",
+      "step": "Paso {{current}} de {{total}}",
+      "review": "Revisar",
+      "confirmTitle": "¿Enviar Perfil Diario?",
+      "confirmDescription": "Una vez enviadas, las respuestas no se pueden cambiar por hoy. Por favor revisa tus respuestas antes de confirmar.",
+      "confirmSubmit": "Sí, Enviar",
+      "questions": {
+        "activity": {
+          "title": "¿Cuál es tu nivel de actividad hoy?",
+          "sedentary": "Sedentario",
+          "sedentaryDesc": "Mayormente sentado, movimiento mínimo",
+          "light": "Actividad Ligera",
+          "lightDesc": "Caminar ligero, tareas del hogar",
+          "moderate": "Actividad Moderada",
+          "moderateDesc": "Ejercicio, deportes, trabajo activo",
+          "intense": "Actividad Intensa",
+          "intenseDesc": "Ejercicio intenso, trabajo físico"
+        },
+        "fever": {
+          "title": "¿Has tenido fiebre hoy?",
+          "helper": "Una temperatura de 37°C o más."
+        },
+        "vomiting": {
+          "title": "¿Has tenido vómitos o diarrea hoy?"
+        },
+        "sweating": {
+          "title": "¿Has experimentado sudoración intensa hoy?",
+          "helper": "Más de lo habitual o sin esfuerzo físico."
+        },
+        "dizziness": {
+          "title": "¿Has sentido mareos o aturdimiento hoy?"
+        },
+        "alcohol": {
+          "title": "¿Has consumido bebidas alcohólicas hoy?"
+        },
+        "sglt2": {
+          "title": "¿Has tomado medicación para la diabetes hoy?",
+          "helper": "Estos medicamentos utilizados para la diabetes pueden aumentar la micción."
+        },
+        "caffeine": {
+          "title": "¿Cuánta cafeína has consumido hoy?",
+          "options": {
+            "none": "Nada",
+            "low": "1 o 2 bebidas con cafeína",
+            "high": "3 o más bebidas con cafeína"
+          }
+        },
+        "energy": {
+          "title": "¿Cómo valorarías tu nivel de energía hoy?",
+          "helper": "Elige la opción que mejor te describa.",
+          "options": {
+            "low": "Bajo",
+            "normal": "Normal",
+            "high": "Alto"
+          }
+        }
+      },
+      "summary": {
+        "activity": "Actividad",
+        "fever": "Fiebre",
+        "vomiting": "Vómitos/Diarrea",
+        "sweating": "Sudoración intensa",
+        "dizziness": "Mareos",
+        "alcohol": "Alcohol",
+        "sglt2": "Medicación diabetes",
+        "caffeine": "Cafeína",
+        "energy": "Nivel de energía"
+      }
+    },
+    "medicalHistory": {
+      "title": "Registro de Seguimiento",
+      "updated": "Actualizado {{date}}",
+      "tapToComplete": "Toca para completar →",
+      "modalTitle": "Registro de Seguimiento",
+      "modalDescription": "Responde a las preguntas sobre diabetes, corazón y medicación.",
+      "lastSaved": "Último guardado: {{date}}",
+      "questions": {
+        "diabetes": "¿Tienes diabetes?",
+        "sglt2Inhibitor": "¿Tomas actualmente medicación SGLT2 o medicamentos similares para la diabetes?",
+        "heartCondition": "¿Sufres problemas cardíacos?",
+        "diuretics": "¿Tomas actualmente medicamentos diuréticos?",
+        "diureticsHelper": "Los diuréticos pueden aumentar la pérdida de líquidos."
+      },
+      "editMode": "Editar",
+      "viewMode": "Ver",
+      "saveChanges": "Guardar Cambios",
+      "saved": "Registro de seguimiento guardado correctamente"
+    },
+    "populationRisk": {
+      "title": "Riesgo Deshidratación Población CAT",
+      "description": "Basado en tu ubicación y datos poblacionales"
+    },
+    "populationDehydration": {
+      "title": "Riesgo de Deshidratación Poblacional",
+      "conditionsTitle": "Condiciones en tu zona",
+      "description": "Basado en tu ubicación y datos poblacionales",
+      "forecastDescription": "Previsión para esta semana en tu zona, según el tiempo y la población de tu área.",
+      "populationRisk": "Riesgo poblacional",
+      "riskLevelHigh": "Alto riesgo de deshidratación",
+      "riskLevelMedium": "Riesgo medio de deshidratación",
+      "riskLevelLow": "Bajo riesgo de deshidratación",
+      "heatwaveAlert": "Ola de Calor",
+      "heatwaveGuidance": "Se recomienda precaución extra durante la ola de calor",
+      "highTempsAlert": "Se prevén altas temperaturas en tu zona. Se recomienda precaución.",
+      "disclaimer": "Indicador a nivel poblacional",
+      "regionalData": "Datos regionales",
+      "disclaimerFull": "Este es un indicador a nivel poblacional basado en datos regionales. No es un diagnóstico personal ni consejo médico.",
+      "explainability": "Explicabilidad",
+      "explainabilityTitle": "¿Por qué veo este riesgo?",
+      "explainabilityText": "Este indicador se calcula a partir del modelo poblacional CAT, que combina datos meteorológicos regionales, características demográficas y patrones históricos de deshidratación en tu zona.",
+      "explainabilityHeatwave": "La ola de calor activa en tu región incrementa significativamente el riesgo poblacional de deshidratación.",
+      "explainabilityFooter": "Indicador a nivel poblacional",
+      "noData": "El riesgo de deshidratación poblacional no está disponible para tu ubicación."
+    },
+    "practitioner": {
+      "label": "Tu cuidador",
+      "labelPlural": "Tus cuidadores",
+      "notAssigned": "Cuidador no asignado todavía",
+      "more": "más",
+      "roles": {
+        "doctor": "Médico",
+        "nurse": "Enfermero/a",
+        "social_worker": "Trabajador Social",
+        "family": "Familiar",
+        "other": "Cuidador"
+      }
+    }
+  },
+  "weather": {
+    "title": "Previsión Meteorológica Semanal",
+    "heatwaveAlert": "Alerta de Ola de Calor",
+    "heatwaveWarning": "Se esperan altas temperaturas. Mantente hidratado y evita la exposición prolongada al exterior."
+  },
+  "locations": {
+    "shelters": {
+      "title": "Refugios Climáticos",
+      "openHours": "Abierto: {{hours}}"
+    },
+    "waterPoints": {
+      "title": "Puntos de Agua Públicos"
+    }
+  },
+  "climateShelters": {
+    "title": "Refugios Climáticos",
+    "searchPlaceholder": "Buscar refugios...",
+    "pageLabel": "Página {{current}} / {{total}}",
+    "selectCity": "Seleccionar ciudad",
+    "allCities": "Todas las ciudades",
+    "filter": {
+      "all": "Todos los refugios",
+      "withWater": "Con agua"
+    },
+    "showing": "{{count}} refugios encontrados",
+    "withWaterCount": "{{count}} con acceso a agua",
+    "noResults": "No se encontraron refugios para los filtros seleccionados",
+    "water": "Agua",
+    "openMap": "Mapa",
+    "source": "Fuente de datos:",
+    "sourceLink": "Refugios Climáticos de la Generalitat de Catalunya"
+  },
+  "practitioner": {
+    "dashboard": {
+      "title": "Panel del Cuidador",
+      "greeting": "Bienvenido, {{name}}",
+      "unreadAlerts": "{{count}} alerta sin leer",
+      "unreadAlerts_plural": "{{count}} alertas sin leer"
+    },
+    "alerts": {
+      "title": "Alertas",
+      "markRead": "Marcar como leída",
+      "markAllRead": "Marcar todas como leídas",
+      "noAlerts": "No hay alertas en este momento",
+      "biomarkerAlerts": "Alertas de Biomarcadores",
+      "populationAlerts": "Alertas Poblacionales",
+      "formAlerts": "Alertas de Formularios",
+      "messages": {
+        "biomarkerOutOfRange": "{{count}} biomarcador fuera de rango: {{list}}.",
+        "biomarkerOutOfRange_plural": "{{count}} biomarcadores fuera de rango: {{list}}.",
+        "heatwave": "Alerta de ola de calor activa en tu región. Asegura una hidratación adecuada.",
+        "dailyFormNotCompleted": "Formulario de perfil diario no completado hoy."
+      }
+    },
+    "patients": {
+      "title": "Pacientes Asignados",
+      "viewDetails": "Detalles",
+      "noPatients": "No hay pacientes asignados",
+      "profilePending": "Perfil pendiente",
+      "historyPending": "Historial pendiente",
+      "patientDetail": "Detalle del Paciente",
+      "overview": "Resumen",
+      "alertConfig": "Configuración de Alertas"
+    },
+    "patientDetail": {
+      "backToDashboard": "Volver al Panel del Cuidador",
+      "requiredActions": "Acciones Requeridas",
+      "historyComplete": "Completado",
+      "historyPending": "Pendiente"
+    },
+    "alertConfig": {
+      "title": "Configuración de Alertas del Paciente",
+      "description": "Configura cuándo recibir alertas para este paciente",
+      "hydrationAlerts": "Alertas de Hidratación",
+      "hydrationDesc": "Recibir alertas cuando cambie el estado de hidratación",
+      "biomarkerAlerts": "Alertas de Biomarcadores",
+      "biomarkerDesc": "Recibir alertas por lecturas anormales de biomarcadores",
+      "populationAlerts": "Alertas Poblacionales (ola de calor / riesgo CAT)",
+      "populationDesc": "Recibir alertas sobre olas de calor y riesgo poblacional",
+      "dailyFormAlerts": "Alertas de Formularios Diarios no Completados",
+      "dailyFormDesc": "Alertar cuando no se complete el formulario diario",
+      "riskThreshold": "Umbral de Riesgo",
+      "saveConfig": "Guardar Configuración",
+      "configureAlerts": "Configurar alertas",
+      "alertsCount": "Alertas ({{count}})"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Panel de Administración",
+      "stats": {
+        "totalPatients": "Total de Pacientes",
+        "totalPractitioners": "Total de Cuidadores",
+        "activeAssignments": "Asignaciones Activas",
+        "biomarkers": "Biomarcadores"
+      }
+    },
+    "users": {
+      "title": "Gestión de Usuarios",
+      "patients": "Pacientes",
+      "practitioners": "Cuidadores",
+      "addPatient": "Añadir Paciente",
+      "addPractitioner": "Añadir Cuidador",
+      "createPatient": "Crear Paciente",
+      "createPractitioner": "Crear Cuidador",
+      "editPatient": "Editar Paciente",
+      "editPractitioner": "Editar Cuidador",
+      "patientDetails": "Detalles del Paciente",
+      "patientProfileDescription": "Ver y editar el perfil y la información de la cuenta del paciente.",
+      "practitionerDetails": "Detalles del Cuidador",
+      "name": "Nombre",
+      "namePlaceholder": "Introduce el nombre completo",
+      "email": "Correo electrónico",
+      "emailPlaceholder": "Introduce el correo electrónico",
+      "type": "Tipo",
+      "noPatients": "No hay pacientes registrados",
+      "noPractitioners": "No hay cuidadores registrados",
+      "notActivated": "No activado",
+      "filterByType": "Filtrar por tipo",
+      "allTypes": "Todos los tipos",
+      "basicInfo": "Información Básica",
+      "location": "Ubicación",
+      "city": "Ciudad",
+      "state": "Provincia / Comunidad",
+      "selectCity": "Seleccionar ciudad",
+      "status": "Estado",
+      "consentGiven": "Consentimiento Dado",
+      "consentDesc": "El paciente ha aceptado los términos de procesamiento de datos",
+      "profileCompleted": "Perfil Diario Completado",
+      "profileDesc": "El paciente ha completado el formulario de perfil diario",
+      "historyCompleted": "Registro de Seguimiento Completado",
+      "historyDesc": "El paciente ha completado el formulario de registro de seguimiento",
+      "metadata": "Información de la Cuenta",
+      "userId": "ID de Usuario",
+      "createdAt": "Creado",
+      "assignedPractitioners": "Cuidadores Asignados",
+      "assignedPatients": "Pacientes Asignados",
+      "assignedPatientsList": "Pacientes Asignados",
+      "patientsAssigned": "pacientes asignados",
+      "professionalInfo": "Información Profesional",
+      "consent": "Consentimiento",
+      "confirmDelete": "Confirmar Eliminación",
+      "confirmDeletePatientDesc": "Esta acción no se puede deshacer. Esto eliminará permanentemente el perfil del paciente y todos los datos asociados.",
+      "confirmDeletePractitionerDesc": "Esta acción no se puede deshacer. Esto eliminará permanentemente el perfil del cuidador y todas las asignaciones.",
+      "userCreated": "Usuario Creado",
+      "userCreatedDesc": "El nuevo usuario se ha creado correctamente",
+      "practitionerTypeSection": "Tipo de Cuidador",
+      "practitionerTypology": "Tipo de Profesional",
+      "selectPractitionerTypology": "Seleccionar tipo de profesional",
+      "practitionerTypes": {
+        "social_assistant": "Asistente Social",
+        "doctor": "Médico",
+        "nurse": "Enfermero",
+        "family_member": "Familiar"
+      },
+      "typeSocialAssistant": "Asistente Social",
+      "typeDoctor": "Médico",
+      "typeNurse": "Enfermero",
+      "typeFamilyMember": "Familiar",
+      "sendWelcomeEmail": "Enviar email de bienvenida",
+      "sendWelcomeEmailHint": "Envía las credenciales de acceso y la guía de inicio al usuario",
+      "resendAccessEmail": "Reenviar email de acceso",
+      "welcomeEmailSent": "Email enviado",
+      "welcomeEmailSentDesc": "Se ha enviado el email de bienvenida a {{email}}",
+      "welcomeEmailFailed": "Error al enviar",
+      "welcomeEmailFailedDesc": "No se pudo enviar el email. Por favor, inténtelo de nuevo.",
+      "newUser": "Nuevo Usuario",
+      "userIdPlaceholder": "Ingresa el ID de usuario",
+      "userIdHint": "Identificador único del usuario en el sistema",
+      "externalIdPlaceholder": "Inserte aquí external ID de paciente",
+      "externalIdHint": "Este identificador es único y no se puede modificar después de la creación",
+      "consentReadOnlyDesc": "El consentimiento se gestiona cuando el usuario accede por primera vez",
+      "practitionerProfileDescription": "Ver y editar el perfil y la información de la cuenta del cuidador."
+    },
+    "assignments": {
+      "title": "Asignaciones",
+      "newAssignment": "Nueva Asignación",
+      "selectPatient": "Seleccionar paciente",
+      "selectPractitioner": "Seleccionar cuidador",
+      "assign": "Asignar",
+      "currentAssignments": "Asignaciones Actuales",
+      "toggleAssignmentMode": "Cambiar modo de asignación",
+      "groupByPatient": "Agrupar por paciente",
+      "groupByPractitioner": "Agrupar por practicante",
+      "viewByPatient": "Ver por paciente",
+      "viewByPractitioner": "Ver por practicante",
+      "noAssignments": "Aún no hay asignaciones",
+      "assignedTo": "Asignado a",
+      "created": "Asignación creada",
+      "deleted": "Asignación eliminada",
+      "alreadyExists": "Esta asignación ya existe",
+      "patientNoConsent": "No se pueden asignar pacientes sin consentimiento",
+      "confirmDelete": "Confirmar Eliminación",
+      "confirmDeleteDesc": "Esto eliminará la asignación entre el paciente y el cuidador. Esta acción no se puede deshacer."
+    },
+    "biomarkers": {
+      "title": "Biomarcadores",
+      "readOnly": "Solo lectura",
+      "name": "Nombre",
+      "unit": "Unidad",
+      "normalRange": "Rango Normal",
+      "expectedRange": "Límites de Detección"
+    },
+    "impersonation": {
+      "impersonate": "Ver como este usuario",
+      "viewing": "Estás viendo como {{name}}",
+      "stop": "Salir de la suplantación",
+      "patientNoConsent": "Este paciente aún no ha aceptado el consentimiento"
+    },
+    "audit": {
+      "title": "Auditoría",
+      "filterByType": "Filtrar por tipo de evento",
+      "allTypes": "Todos los tipos",
+      "noEvents": "No se encontraron eventos",
+      "search": "Incluir…",
+      "selectedTypes": "{{count}} tipo(s) seleccionado(s)",
+      "export": "Exportar CSV",
+      "exportJson": "Exportar JSON",
+      "refresh": "Actualizar",
+      "last12Months": "Se muestran los datos de los últimos 12 meses disponibles, limitado a 100.000 registros.",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta",
+      "actorId": "Actor ID",
+      "allActors": "Todos los actores",
+      "selectedActors": "{{count}} actor(es) seleccionado(s)",
+      "correlationId": "Correlation ID",
+      "correlationIdPlaceholder": "Filtrar por correlation ID…",
+      "keyFilter": "Filtrar por claves",
+      "keyFilterPlaceholder": "Escribe una clave a incluir…",
+      "excludeKeyFilter": "Excluir por claves",
+      "excludeKeyFilterPlaceholder": "Escribe una clave a excluir y pulsa Enter…",
+      "filteredCount": "{{filtered}} de {{total}} registros",
+      "exclude": "Excluir…",
+      "rowsPerPage": "Filas por página",
+      "pageOf": "Página {{current}} de {{total}}",
+      "columns": {
+        "occurredOn": "Ocurrido el",
+        "type": "Tipo",
+        "attributes": "Atributos",
+        "meta": "Meta"
+      }
+    },
+    "forms": {
+      "title": "Formularios",
+      "dailyFormFields": "Campos del Formulario Diario",
+      "historyFormFields": "Campos del Registro de Seguimiento",
+      "addField": "Añadir Campo",
+      "fieldName": "Nombre del campo",
+      "fieldAdded": "Campo añadido",
+      "fieldRemoved": "Campo eliminado"
+    },
+    "config": {
+      "title": "Configuración",
+      "practitionerTypes": "Tipos de Cuidador",
+      "biomarkerTypes": "Tipos de Biomarcador"
+    }
+  },
+  "status": {
+    "optimal": "Óptimo",
+    "normal": "Normal",
+    "warning": "Advertencia",
+    "critical": "Crítico",
+    "unknown": "Desconocido"
+  },
+  "notFound": {
+    "title": "¡Ups! Página no encontrada",
+    "returnHome": "Volver al inicio"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "invalidEmail": "Dirección de correo inválida",
+    "minLength": "Debe tener al menos {{min}} caracteres",
+    "maxLength": "Debe tener como máximo {{max}} caracteres",
+    "selectOption": "Por favor selecciona una opción"
+  },
+  "time": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "daysAgo": "Hace {{count}} día",
+    "daysAgo_plural": "Hace {{count}} días"
+  },
+  "consent": {
+    "title": "Consentimiento de Privacidad Requerido",
+    "description": "Antes de acceder a tu panel de salud, por favor revisa y acepta nuestros términos de procesamiento de datos.",
+    "dataUsage": "Tus datos de salud se utilizarán para:",
+    "point1": "Monitorizar tus niveles de hidratación y signos vitales",
+    "point2": "Proporcionar recomendaciones de salud personalizadas",
+    "point3": "Alertar a tus cuidadores si se detectan patrones preocupantes",
+    "accept": "Acepto"
+  },
+  "practitionerConsent": {
+    "title": "Consentimiento",
+    "instruction": "Lee el documento completo para poder aceptar.",
+    "accept": "Aceptar",
+    "decline": "No acepto",
+    "scrollHint": "↓ Desplázate hacia abajo para leer el documento completo",
+    "accessDenied": "Acceso denegado hasta que se acepte el consentimiento.",
+    "docTitle": "Acuerdo de Consentimiento Informado para Profesionales Sanitarios",
+    "docIntro": "Este documento constituye el acuerdo de consentimiento informado entre el profesional sanitario (en adelante, 'el Profesional') y la plataforma WeShareCare (en adelante, 'la Plataforma'). Al aceptar este acuerdo, el Profesional reconoce y acepta los términos y condiciones descritos a continuación.",
+    "section1Title": "1. Objeto del Tratamiento de Datos",
+    "section1Body": "La Plataforma recopila, procesa y almacena datos de salud de pacientes con el fin de proporcionar servicios de monitorización de hidratación, alertas de salud y recomendaciones personalizadas. Como profesional sanitario autorizado, usted tendrá acceso a los datos de los pacientes que le sean asignados.",
+    "section2Title": "2. Responsabilidades del Profesional",
+    "section2Body": "El Profesional se compromete a: (a) utilizar los datos de los pacientes exclusivamente para fines clínicos y de seguimiento de salud; (b) mantener la confidencialidad de toda la información accedida a través de la Plataforma; (c) no compartir credenciales de acceso con terceros; (d) informar inmediatamente de cualquier brecha de seguridad detectada.",
+    "section3Title": "3. Protección de Datos Personales",
+    "section3Body": "De conformidad con el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica de Protección de Datos (LOPD), la Plataforma garantiza que todos los datos personales y de salud se procesan de manera lícita, leal y transparente. Los datos se almacenan cifrados y se aplican medidas de seguridad técnicas y organizativas apropiadas.",
+    "section4Title": "4. Derechos de los Pacientes",
+    "section4Body": "El Profesional reconoce que los pacientes tienen derecho a: acceder a sus datos personales, solicitar su rectificación o supresión, oponerse al tratamiento, y solicitar la portabilidad de sus datos. El Profesional colaborará con la Plataforma para garantizar el ejercicio efectivo de estos derechos.",
+    "section5Title": "5. Duración y Revocación",
+    "section5Body": "Este consentimiento es válido desde la fecha de aceptación y permanece vigente mientras el Profesional mantenga una relación activa con la Plataforma. El Profesional puede revocar este consentimiento en cualquier momento, lo que resultará en la suspensión inmediata del acceso a los datos de pacientes.",
+    "section6Title": "6. Transferencias Internacionales",
+    "section6Body": "Los datos procesados por la Plataforma se almacenan en servidores ubicados dentro del Espacio Económico Europeo (EEE). En caso de que sea necesaria una transferencia internacional de datos, se aplicarán las salvaguardas adecuadas conforme a la normativa vigente.",
+    "section7Title": "7. Contacto y Delegado de Protección de Datos",
+    "section7Body": "Para cualquier consulta relacionada con la protección de datos o el ejercicio de derechos, el Profesional puede contactar con el Delegado de Protección de Datos de la Plataforma a través del correo electrónico dpo@wesharecare.com o mediante el formulario de contacto disponible en la Plataforma.",
+    "docFooter": "Documento placeholder — Este texto será sustituido por el documento legal definitivo antes de la puesta en producción."
+  },
+  "patientConsent": {
+    "title": "Consentimiento",
+    "instruction": "Lee el documento completo para poder aceptar.",
+    "accept": "Aceptar",
+    "decline": "No acepto",
+    "scrollHint": "↓ Desplázate hacia abajo para leer el documento completo",
+    "docTitle": "INFORMACIÓN Y CONSENTIMIENTO PARA EL TRATAMIENTO DE DATOS PERSONALES – WSC (WeShareCare)",
+    "docIntro": "El presente texto informa sobre el tratamiento de datos personales realizado a través de la plataforma WSC (WeShareCare) por parte de las entidades (hospitales, residencias u organizaciones sanitarias o sociosanitarias) y sus profesionales autorizados que utilicen la plataforma dentro de su actividad profesional.",
+    "section1Title": "1. Finalidad del tratamiento",
+    "section1Body": "Los datos personales serán tratados con las siguientes finalidades:\n• Gestión y coordinación de la información sociosanitaria dentro de la plataforma.\n• Acceso, consulta, actualización y edición de la información por parte de profesionales autorizados vinculados a las entidades usuarias.\n• Seguimiento y continuidad de cuidados.\n• Gestión técnica y administrativa necesaria para el funcionamiento del servicio.\n\nEn ningún caso los datos serán utilizados con fines comerciales.",
+    "section2Title": "2. Categorías de datos tratados",
+    "section2Body": "Se podrán tratar las siguientes categorías de datos:\n• Datos identificativos (nombre, apellidos, fecha de nacimiento).\n• Datos de contacto (teléfono, correo electrónico, dirección).\n• Datos relativos a la salud y situación sociosanitaria que se rellenen dentro de la Plataforma web (diagnósticos, tratamientos, medicación, informes, evolución).\n• Información introducida directamente por la persona usuaria o por profesionales autorizados, únicamente dentro de la Plataforma web.\n• Datos generados durante el uso de la Plataforma web.\n\nSolo se tratarán los datos necesarios para las finalidades indicadas.",
+    "section3Title": "3. Acceso a la información",
+    "section3Body": "La persona usuaria autoriza expresamente que sus datos puedan ser consultados, modificados y actualizados por profesionales sanitarios o sociosanitarios autorizados pertenecientes a las entidades que utilicen la plataforma, exclusivamente dentro del ámbito de sus funciones y bajo deber de confidencialidad.\n\nEn ningún caso se extraerá/editará información de entidades o bases de datos externas (p. ej. datos privados de CatSalut).",
+    "section4Title": "4. Destinatarios",
+    "section4Body": "Los datos no serán cedidos a terceros salvo obligación legal.\n\nPodrán tener acceso a los datos proveedores tecnológicos que actúen como encargados del tratamiento, conforme a contratos formalizados de acuerdo con el artículo 28 del Reglamento (UE) 2016/679 (RGPD).\n\nNo se realizarán transferencias internacionales de datos salvo que se garantice el cumplimiento de la normativa aplicable.",
+    "section5Title": "5. Derechos de la persona usuaria",
+    "section5Body": "La persona usuaria podrá ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad, así como retirar el consentimiento otorgado.\n\nAsimismo, tiene derecho a presentar reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).",
+    "declarationTitle": "Declaración de consentimiento",
+    "declarationBody": "Al pulsar la casilla correspondiente, declaro que he leído y comprendido la información anterior y que otorgo mi consentimiento libre, específico, informado e inequívoco para el tratamiento de mis datos personales, incluidos los datos relativos a la salud, en los términos descritos."
+  },
+  "footer": {
+    "fundingNotice": "Proyecto financiado por la Unión Europea - Next Generation EU"
+  },
+  "settings": {
+    "title": "Perfil personal",
+    "patientProfile": "Perfil del Paciente",
+    "practitionerProfile": "Perfil del Cuidador",
+    "patientProfileDescription": "Actualiza tu información personal y datos de dirección",
+    "practitionerProfileDescription": "Actualiza tu información personal y profesional",
+    "personalDetails": "Datos Personales",
+    "professionalDetails": "Datos Profesionales",
+    "address": "Dirección",
+    "givenName": "Nombre",
+    "givenNamePlaceholder": "Introduce tu nombre",
+    "familyName": "Apellidos",
+    "familyNamePlaceholder": "Introduce tus apellidos",
+    "birthDate": "Fecha de Nacimiento",
+    "gender": "Género",
+    "selectGender": "Selecciona género",
+    "genderMale": "Masculino",
+    "genderFemale": "Femenino",
+    "genderOther": "Otro",
+    "genderUnknown": "Prefiero no decirlo",
+    "practitionerTypology": "Tipo de Profesional",
+    "selectPractitionerTypology": "Selecciona el tipo de profesional",
+    "practitionerTypes": {
+      "social_assistant": "Asistente Social",
+      "doctor": "Médico",
+      "nurse": "Enfermero/a",
+      "family_member": "Familiar"
+    },
+    "addressUse": "Tipo de Dirección",
+    "selectAddressUse": "Selecciona tipo de dirección",
+    "addressHome": "Domicilio",
+    "addressWork": "Trabajo",
+    "addressTemporary": "Temporal",
+    "country": "País",
+    "countryPlaceholder": "ej., ES, UK",
+    "selectCountry": "Selecciona un país",
+    "state": "Provincia / Comunidad",
+    "statePlaceholder": "Introduce la provincia",
+    "city": "Ciudad",
+    "cityPlaceholder": "Introduce la ciudad",
+    "postalCode": "Código Postal",
+    "postalCodePlaceholder": "Introduce el código postal",
+    "saved": "Perfil Guardado",
+    "profileSavedSuccess": "Tu perfil se ha guardado correctamente",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Introduce tu correo electrónico",
+    "errors": {
+      "required": "Este campo es obligatorio",
+      "countryLength": "El código de país debe tener entre 2-10 caracteres",
+      "invalidEmail": "Por favor introduce un correo electrónico válido",
+      "validationFailed": "Error de Validación",
+      "pleaseFixErrors": "Por favor corrige los errores antes de guardar"
+    }
+  }
+}

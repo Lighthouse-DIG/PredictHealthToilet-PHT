@@ -1,0 +1,22 @@
+# External
+*.DS_Store
+*.iml
+.cursor
+.env
+.idea
+.npm*
+.vscode
+Thumbs.db
+
+# Internal
+*.egg-info
+*.pyc
+.next
+__pycache__
+TODO*
+build
+data
+dist
+apps/pht-*/node_modules
+tmp
+apps/pht-*/.venv

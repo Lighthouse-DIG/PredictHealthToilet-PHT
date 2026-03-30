@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: group_economic_columns
+display_name: Group Economical Columns
+version: 1
+type: command
+description: Groups economical columns into agriculture, construction, industry and all other services
+inputs:
+  economical_data_file:
+    type: uri_file
+outputs:
+  output_grouped_economical_file:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.demographic.group_economic_data
+  --economical_data_file ${{inputs.economical_data_file}}
+  --output_file ${{outputs.output_grouped_economical_file}}

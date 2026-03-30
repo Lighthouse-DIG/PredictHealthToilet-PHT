@@ -1,0 +1,82 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: pipeline_inference
+description: Inferencia batch  USG, Conductivity y Volume.
+settings:
+  force_rerun: true
+inputs:
+  input_inference_folder:
+    type: uri_folder
+    # NOTE: This path is relative to the datastore container. Create a datastore that points to the
+    # 'measurements' blob container (e.g. name it 'measurements') and keep only the prefix here.
+    path: azureml://datastores/workspacemeasurements/paths/
+  model_usg:
+    type: mlflow_model
+    path: azureml:model_USG@latest
+  model_conductivity:
+    type: mlflow_model
+    path: azureml:model_Conductivity@latest
+  model_volume:
+    type: mlflow_model
+    path: azureml:model_Volume@latest
+outputs:
+  output_processed_folder:
+    type: uri_folder
+    mode: rw_mount
+    path: azureml://datastores/workspacemeasurements/paths/
+  df_predictions_biomarkers:
+    type: uri_file
+    mode: upload
+jobs:
+  get_api_token_step:
+    type: command
+    component: ../inference/get_api_token_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+  
+  model_inference_job:
+    type: pipeline
+    component: ../inference/inference_pipeline.yml
+    inputs:
+      model_usg: ${{parent.inputs.model_usg}}
+      model_conductivity: ${{parent.inputs.model_conductivity}}
+      model_volume: ${{parent.inputs.model_volume}}
+      input_inference_folder: ${{parent.inputs.input_inference_folder}}
+    outputs:
+      output_processed_folder: ${{parent.outputs.output_processed_folder}}
+      df_predictions_biomarkers: ${{parent.outputs.df_predictions_biomarkers}}
+
+  preprocess_digital_twin_input_job:
+    type: command
+    component: ../inference/digital_twin/preprocess_bbdd_data_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      wsc_api_token_response: ${{parent.jobs.get_api_token_step.outputs.wsc_api_token_response}}
+      df_predictions_biomarkers: ${{parent.jobs.model_inference_job.outputs.df_predictions_biomarkers}}
+
+  inference_digital_twin_job:
+    type: command
+    component: ../inference/digital_twin/inference_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      dehydration_state_input_data_file: ${{parent.jobs.preprocess_digital_twin_input_job.outputs.dehydration_state_output_data_file}}
+      recommendation_input_data_file: ${{parent.jobs.preprocess_digital_twin_input_job.outputs.recommendation_output_data_file}}
+
+
+  register_inference_in_bbdd:
+    type: command
+    component: ../inference/register_inference_in_bbdd_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      wsc_api_token_response: ${{parent.jobs.get_api_token_step.outputs.wsc_api_token_response}}
+      biomarkers_predictions_file: ${{parent.jobs.model_inference_job.outputs.df_predictions_biomarkers}}
+      dehydration_state_output_predictions_file: ${{parent.jobs.inference_digital_twin_job.outputs.dehydration_state_output_predictions_file}}
+    outputs:
+      output_processed_folder: ${{parent.outputs.output_processed_folder}}

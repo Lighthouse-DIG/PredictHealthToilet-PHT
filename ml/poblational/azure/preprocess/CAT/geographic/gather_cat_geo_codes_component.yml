@@ -1,0 +1,29 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: gather_cat_geo_codes
+display_name: Gather Catalonia geographical codes
+version: 1
+type: command
+description: Gather geographical data into a single comprehensive dataset.
+inputs:
+  input_geographic_data_folder:
+    type: uri_folder
+  region_parameter_to_analyze:
+    type: string
+  municipality_parameter_to_analyze:
+    type: string
+  parameter_to_filter:
+    type: string
+outputs:
+  cat_geo_codes:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m CAT.geographic.gather_cat_geo_codes
+  --input_geographic_data_folder ${{inputs.input_geographic_data_folder}}
+  --region_parameter_to_analyze ${{inputs.region_parameter_to_analyze}}
+  --municipality_parameter_to_analyze ${{inputs.municipality_parameter_to_analyze}}
+  --parameter_to_filter ${{inputs.parameter_to_filter}}
+  --output_file ${{outputs.cat_geo_codes}}

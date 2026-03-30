@@ -1,0 +1,21 @@
+# Gathering all preprocessing data in a single folder
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: get_api_token
+display_name: Get WSC API Token
+version: 1
+type: command
+description: Combines inference data with the BBDD data of last 72 hours for Digital Twin process
+# Input is not used but used as flag to start this step when inference is completed, as the token can expire
+inputs:
+  poblational_dehydration_predictions_file:
+    type: uri_file
+outputs:
+  wsc_api_token_response:
+    type: uri_file
+code: ../../inference
+environment:
+  build:
+    path: ../../../docker-context/digital_twin_state_machine
+command: >-
+  python -m api.token
+  --wsc_api_token_response ${{outputs.wsc_api_token_response}}

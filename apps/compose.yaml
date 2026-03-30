@@ -1,0 +1,163 @@
+x-dev-postgres-envs: &dev-postgres-envs
+  POSTGRES_DB: ${POSTGRES_DB:-pht}
+  POSTGRES_DB_SCHEMA: ${POSTGRES_DB_SCHEMA:-public}
+  POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1234asdf}
+  POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+  POSTGRES_USER: ${POSTGRES_USER:-pht}
+
+x-common-env-vars: &env-vars
+  TZ: ${TZ:-UTC}
+  VERSION: ${VERSION:-latest}
+
+x-common-apps-services: &apps-services
+  build:
+    context: .
+    target: local
+  environment: *env-vars
+  init: true
+
+services:
+  # applications
+
+  api:
+    <<: *apps-services
+    container_name: api
+    image: "${REGISTRY_URL:-localhost/pht}/pht-api:${VERSION:-latest}"
+    build:
+      dockerfile: ./docker/apps/pht-api/Dockerfile
+    hostname: api
+    ports: ["8000:8000"]
+    networks:
+      default:
+        aliases:
+          - pht-api.localhost
+    environment:
+      # Application credentials
+      RELOAD: ${RELOAD:-true}
+      USE_COLORS: ${USE_COLORS:-true}
+      # Postgres database credentials
+      <<: *dev-postgres-envs
+      # JWT credentials
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-this-is-the-pht-api-secret-key-of-this-project}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      # Azure Graph
+      AZURE_GRAPH_BASE_URL: ${AZURE_GRAPH_BASE_URL:-http://azure-graph-mock:8080}
+      AZURE_GRAPH_CLIENT_ID: ${AZURE_GRAPH_CLIENT_ID:-test}
+      AZURE_GRAPH_CLIENT_SECRET: ${AZURE_GRAPH_CLIENT_SECRET:-1234asdf}
+      AZURE_GRAPH_TENANT_ID: ${AZURE_GRAPH_TENANT_ID:-test}
+      AZURE_GRAPH_FROM: ${AZURE_GRAPH_FROM:-noreply@example.com}
+      # Azure Blob Storage credentials
+      AZURE_STORAGE_URL: ${AZURE_STORAGE_URL:-http://azure-blob-storage:10000/pht}
+      AZURE_STORAGE_ACCOUNT_NAME: ${AZURE_STORAGE_ACCOUNT_NAME:-pht}
+      AZURE_STORAGE_ACCOUNT_KEY: ${AZURE_STORAGE_ACCOUNT_KEY:-MTIzNGFzZGY==}
+      AZURE_STORAGE_CONTAINER_NAME: ${AZURE_STORAGE_CONTAINER_NAME:-measurements}
+    restart: unless-stopped
+    volumes:
+      - .:/workspaces:cached
+      - ./apps/pht-api:/apps/pht-api
+    depends_on:
+      # services
+      azure-blob-storage:
+        condition: service_healthy
+      azure-graph-mock:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      # applications
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *apps-services
+    container_name: migrate
+    image: "${REGISTRY_URL:-localhost/pht}/pht-migrate:${VERSION:-latest}"
+    build:
+      dockerfile: ./docker/apps/pht-migrate/Dockerfile
+    hostname: migrate
+    environment: *dev-postgres-envs
+    restart: on-failure
+    volumes:
+      - .:/workspaces:cached
+      - ./apps/pht-migrate:/apps/pht-migrate
+    depends_on:
+      # services
+      postgres:
+        condition: service_healthy
+
+  webapp:
+    <<: *apps-services
+    container_name: webapp
+    image: "${REGISTRY_URL:-localhost/pht}/pht-webapp:${VERSION:-latest}"
+    build:
+      dockerfile: ./docker/apps/pht-webapp/Dockerfile
+    hostname: webapp
+    ports: ["3000:3000"]
+    networks:
+      default:
+        aliases:
+          - pht-webapp.localhost
+    environment:
+      VITE_PHT_API_URL: ${VITE_PHT_API_URL:-http://pht-api.localhost:8000}
+      VITE_VERSION: ${VITE_VERSION:-0.0.0}
+    restart: unless-stopped
+    volumes:
+      - .:/workspaces:cached
+      - ./apps/pht-webapp:/apps/pht-webapp
+    depends_on:
+      # applications
+      api:
+        condition: service_healthy
+
+  # services
+
+  azure-blob-storage:
+    container_name: azure-blob-storage
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    hostname: azure-blob-storage
+    ports: ["10000:10000"]
+    environment:
+      AZURITE_ACCOUNTS: "${AZURITE_ACCOUNTS:-pht:MTIzNGFzZGY==}"
+    restart: unless-stopped
+    volumes:
+      - azure_blob_storage_data:/data
+    command: node /usr/local/bin/azurite -l /data --blobHost 0.0.0.0 --disableTelemetry --loose --skipApiVersionCheck
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 10000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  azure-graph-mock:
+    container_name: azure-graph-mock
+    image: "${REGISTRY_URL:-localhost/pht}/azure-graph-mock:${VERSION:-latest}"
+    build:
+      dockerfile: ./docker/svcs/azure-graph-mock/Dockerfile
+    hostname: azure-graph-mock
+    ports: ["8080:8080"]
+    environment:
+      AZURE_GRAPH_CLIENT_ID: ${AZURE_GRAPH_CLIENT_ID:-test}
+      AZURE_GRAPH_CLIENT_SECRET: ${AZURE_GRAPH_CLIENT_SECRET:-1234asdf}
+      AZURE_GRAPH_TENANT_ID: ${AZURE_GRAPH_TENANT_ID:-test}
+      AZURE_GRAPH_FROM: ${AZURE_GRAPH_FROM:-noreply@example.com}
+    restart: unless-stopped
+
+  postgres:
+    container_name: postgres
+    image: docker.io/pgvector/pgvector:pg18-trixie
+    hostname: postgres
+    ports: ["5432:5432"]
+    environment: *dev-postgres-envs
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./docker/svcs/postgres/rootfs-dev/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  azure_blob_storage_data:
+  postgres_data:

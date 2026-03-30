@@ -1,0 +1,26 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: transform_cat_hri_data
+display_name: Cat HRI data transformation
+version: 1
+type: command
+description: Prepare the Catalonia HRI dataset according to the required structure and variables for analysis
+inputs:
+  input_hri_data_folder:
+    type: uri_folder
+  hri_parameter_to_analyze:
+    type: string
+  perform_prefilter:
+    type: boolean
+    optional: true
+outputs:
+  cat_hri_data:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m CAT.HRI.transform_cat_hri_data
+  --input_hri_data_folder ${{inputs.input_hri_data_folder}}
+  --hri_parameter_to_analyze ${{inputs.hri_parameter_to_analyze}}
+  --output_file ${{outputs.cat_hri_data}}

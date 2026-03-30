@@ -1,0 +1,64 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: train_pipeline
+display_name: Train Pipeline
+version: 16
+type: pipeline
+description: Wrapper pipeline that runs the train component.
+inputs:
+  train_data:
+    type: uri_file
+  target_column:
+    type: string
+  environment:
+    type: string
+    default: dev
+  max_evals:
+    type: integer
+    default: 400
+  early_stop_rounds:
+    type: integer
+    default: 1000
+  early_stop_delta:
+    type: number
+    default: 0.0005
+  k_fold:
+    type: integer
+    default: 5
+  random_state:
+    type: integer
+    default: 42
+  model_name:
+    type: string
+    default: ""
+outputs:
+  model_output_folder:
+    type: mlflow_model
+jobs:
+  train_step:
+    type: command
+    component: ./train_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      train_data: ${{parent.inputs.train_data}}
+      target_column: ${{parent.inputs.target_column}}
+      max_evals: ${{parent.inputs.max_evals}}
+      early_stop_rounds: ${{parent.inputs.early_stop_rounds}}
+      early_stop_delta: ${{parent.inputs.early_stop_delta}}
+      k_fold: ${{parent.inputs.k_fold}}
+      random_state: ${{parent.inputs.random_state}}
+      model_name: ${{parent.inputs.model_name}}
+    outputs:
+      model_output_folder: ${{parent.outputs.model_output_folder}}
+
+  register_step:
+    type: command
+    component: ../../register_model/register_model_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      model_folder: ${{parent.jobs.train_step.outputs.model_output_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      target_column: ${{parent.inputs.target_column}}
+      environment: ${{parent.inputs.environment}}
+      description: "Trained model"

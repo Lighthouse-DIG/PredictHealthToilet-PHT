@@ -1,0 +1,1 @@
+ALTER TABLE biomarkers DROP COLUMN occurred_at;

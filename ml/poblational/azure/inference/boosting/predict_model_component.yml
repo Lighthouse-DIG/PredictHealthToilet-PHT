@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: model_prediction
+version: 2
+display_name: Model predictions
+type: command
+inputs:
+  model_folder:
+    type: custom_model
+  model_name:
+    type: string
+  inference_data:
+    type: uri_file
+  input_geographic_data_folder:
+    type: uri_folder
+  parameter_to_analyze:
+    type: string
+outputs:
+  predictions_file:
+    type: uri_file
+environment:
+  build:
+    path: ../../../../docker-context/poblational
+code: ../../../models/boosting
+command: >-
+  python -m inference.inference
+  --model_folder ${{inputs.model_folder}}
+  --model_name ${{inputs.model_name}}
+  --inference_data ${{inputs.inference_data}}
+  --input_geographic_data_folder ${{inputs.input_geographic_data_folder}}
+  --parameter_to_analyze ${{inputs.parameter_to_analyze}}
+  --output_predictions_file ${{outputs.predictions_file}}

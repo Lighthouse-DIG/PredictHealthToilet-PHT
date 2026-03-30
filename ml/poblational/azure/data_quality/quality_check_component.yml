@@ -1,0 +1,30 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: quality_check_data
+display_name: Quality Check Data
+version: 1
+type: command
+description: Performs full quality check of input dataset.
+inputs:
+  raw_data_path:
+    type: uri_file
+  activate_data_quality:
+    type: boolean
+    default: false
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+code: ../../preprocessing
+environment:
+  build:
+    path: ../../../docker-context/poblational
+command: >-
+  bash -c '
+  if [ "${{inputs.activate_data_quality}}" = "true" ]; then
+    python -m quality_check.quality_check \
+      --raw_data_path ${{inputs.raw_data_path}} \
+      --data_quality_report_folder ${{outputs.data_quality_report_folder}};
+  else
+    echo "Data quality check skipped (activate_data_quality=false)";
+    mkdir -p ${{outputs.data_quality_report_folder}};
+    echo "skipped" > ${{outputs.data_quality_report_folder}}/SKIPPED.txt;
+  fi'

@@ -1,0 +1,27 @@
+# Gathering all preprocessing data in a single folder
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: preprocess_bbdd_data
+display_name: Gather Inference and Merge with BBDD Data
+version: 1
+type: command
+description: Combines inference data with the BBDD data of last 72 hours for Digital Twin process
+inputs:
+  wsc_api_token_response:
+    type: uri_file
+  df_predictions_biomarkers:
+    type: uri_file
+outputs:
+  dehydration_state_output_data_file:
+    type: uri_file
+  recommendation_output_data_file:
+    type: uri_file
+code: ../../../inference
+environment:
+  build:
+    path: ../../../../docker-context/digital_twin_state_machine
+command: >-
+  python -m digital_twin.merge_data_with_bbdd
+  --wsc_api_token_response ${{inputs.wsc_api_token_response}}
+  --inference_urine_data_file ${{inputs.df_predictions_biomarkers}}
+  --dehydration_state_output_data_file ${{outputs.dehydration_state_output_data_file}}
+  --recommendation_output_data_file ${{outputs.recommendation_output_data_file}}

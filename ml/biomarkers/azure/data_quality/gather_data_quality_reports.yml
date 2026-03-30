@@ -1,0 +1,24 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: gather_data_quality_reports
+display_name: Gather Data Quality Reports
+version: 10
+type: command
+description: Merge multiple data quality report folders into one output.
+inputs:
+  urine_report_folder:
+    type: uri_folder
+  processed_full_data_report_folder:
+    type: uri_folder
+outputs:
+  all_reports_folder:
+    type: uri_folder
+code: .
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:20251104.v1
+command: |
+  set -euo pipefail
+  out="${{outputs.all_reports_folder}}"
+  mkdir -p "${out}/urine" "${out}/processed_full_data"
+  cp -r "${{inputs.urine_report_folder}}"/. "${out}/urine/"
+  cp -r "${{inputs.processed_full_data_report_folder}}"/. "${out}/processed_full_data/"
+  find "${out}" -maxdepth 2 -type f -printf "%p\n"

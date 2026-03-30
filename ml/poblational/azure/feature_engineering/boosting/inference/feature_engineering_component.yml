@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: inference_feature_engineering
+display_name: Inference Feature Engineering
+version: 2
+type: command
+
+inputs:
+  processed_inference_full_data:
+    type: uri_file
+  start_month:
+    type: integer
+    default: 1
+  end_month:
+    type: integer
+    default: 12
+outputs:
+  inference_data:
+    type: uri_file
+
+# If a simple environment wants to be used:
+# environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+environment: 
+  build:
+    path: ../../../../../docker-context/poblational
+code: ../../../../feature_engineering/boosting
+command: >-
+  python inference_feature_engineering.py
+  --processed_inference_full_data ${{inputs.processed_inference_full_data}}
+  --start_month ${{inputs.start_month}}
+  --end_month ${{inputs.end_month}}
+  --output_file ${{outputs.inference_data}}
+  

@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: filter_data
+display_name: Filter Table
+version: 1
+type: command
+description: Filter columns based on data glosaries and convert to defined type.
+inputs:
+  data_file:
+    type: uri_file
+  region:
+    type: string
+outputs:
+  output_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/poblational
+command: >-
+  python -m USA.filter_table
+  --data_file ${{inputs.data_file}}
+  --region ${{inputs.region}}
+  --output_file ${{outputs.output_file}}

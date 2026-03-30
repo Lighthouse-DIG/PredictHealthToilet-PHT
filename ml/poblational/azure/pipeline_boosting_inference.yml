@@ -1,0 +1,70 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: pipeline_inference
+description: HRI's Inference in Catalonia.
+settings:
+  force_rerun: true
+inputs:
+  cat_geographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/geographic/
+  cat_demographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/demographic/
+  cat_climate_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/climate/
+    mode: ro_mount
+  model_folder:
+    type: custom_model
+    path: azureml:model_best_boosting_pro:2
+  model_name: "model_best_boosting"
+  start_month: 1
+  end_month: 12
+outputs:
+  updated_climate_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/climate/
+    mode: rw_mount
+  inference_processed_data_folder:
+    type: uri_folder
+    mode: rw_mount
+  predictions_data_folder:
+    type: uri_folder
+    mode: upload
+jobs:
+  prepare_inference_data_job:
+    type: pipeline
+    component: ./preprocess/preprocess_inference_pipeline.yml
+    inputs:
+      cat_demographic_data_folder: ${{parent.inputs.cat_demographic_data_folder}}
+      cat_geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+      cat_climate_data_folder: ${{parent.inputs.cat_climate_data_folder}}
+    outputs:
+      updated_climate_folder: ${{parent.outputs.updated_climate_folder}}
+      inference_processed_data_folder: ${{parent.outputs.inference_processed_data_folder}}
+
+  feature_engineering_job:
+    type: pipeline
+    component: ./feature_engineering/boosting/inference/feature_engineering_pipeline.yml
+    inputs:
+      processed_inference_full_data: ${{parent.jobs.prepare_inference_data_job.outputs.processed_inference_full_data }}
+      start_month: ${{parent.inputs.start_month}}
+      end_month: ${{parent.inputs.end_month}}
+
+  inference_job:
+    type: pipeline
+    component: ./inference/boosting/prepare_inference_pipeline.yml
+    inputs:
+      inference_data: ${{parent.jobs.feature_engineering_job.outputs.inference_data }}
+      model_folder: ${{parent.inputs.model_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      cat_geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+    outputs:
+      predictions_data_folder: ${{parent.outputs.predictions_data_folder}}
+
+  register_inference_in_bbdd:
+    type: pipeline
+    component: ./inference/register_inference_pipeline.yml
+    inputs:
+      poblational_dehydration_predictions_file: ${{parent.jobs.inference_job.outputs.predictions_file}}

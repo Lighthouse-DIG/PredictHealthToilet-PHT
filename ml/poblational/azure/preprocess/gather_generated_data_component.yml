@@ -1,0 +1,40 @@
+# Gathering all preprocessing data in a single folder
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: gather_artifacts
+display_name: Gather Generated Preprocessed Data
+version: 1
+type: command
+description: Copies multiple uri_file inputs into a single uri_folder output.
+inputs:
+  processed_usa_full_data:
+    type: uri_file
+  processed_cat_full_data:
+    type: uri_file
+outputs:
+  preprocessed_data_folder:
+    type: uri_folder
+code: .
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:20251104.v1
+command: |
+  set -eo pipefail
+
+  out="${{outputs.preprocessed_data_folder}}"
+  echo "Preprocessed data folder: '${out}'"
+  mkdir -p "${out}"
+
+  cp_with_ext () {
+    src="$1"; newbase="$2"
+    filename="$(basename "${src}")"
+    if [[ "${filename}" == *.* ]]; then
+      ext=".${filename##*.}"
+    else
+      ext=""
+    fi
+    cp "${src}" "${out}/${newbase}${ext}"
+  }
+
+  cp_with_ext "${{inputs.processed_usa_full_data}}" processed_usa_full_data
+  cp_with_ext "${{inputs.processed_cat_full_data}}"          processed_cat_full_data
+
+  ls -lah "${out}"

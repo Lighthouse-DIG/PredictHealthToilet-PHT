@@ -1,0 +1,19 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: Register_Inference_in_BBDD
+display_name: Register Inference in BBDD
+version: 1
+type: command
+description: Register Inference in BBDD
+inputs:
+  wsc_api_token_response:
+    type: uri_file
+  poblational_dehydration_predictions_file:
+    type: uri_file
+code: ../../inference
+environment:
+  build:
+    path: ../../../docker-context/digital_twin_state_machine
+command: >-
+  python -m api.register_inference_in_bbdd
+  --wsc_api_token_response ${{inputs.wsc_api_token_response}}
+  --poblational_dehydration_predictions_file ${{inputs.poblational_dehydration_predictions_file}}

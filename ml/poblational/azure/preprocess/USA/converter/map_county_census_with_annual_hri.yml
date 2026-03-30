@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: map_county_census_with_annual_hri
+display_name: Map County Census with Annual HRI
+version: 1
+type: command
+description: Merges HRI data with county-level census demographic data based on the selected census parameter.
+inputs:
+  merged_hri_and_census_df:
+    type: uri_file
+outputs:
+  merged_data_with_county_hri:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.converter.map_county_census_with_annual_hri
+  --merged_hri_and_census_df ${{inputs.merged_hri_and_census_df}}
+  --output_file ${{outputs.merged_data_with_county_hri}}

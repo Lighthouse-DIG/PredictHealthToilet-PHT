@@ -1,0 +1,31 @@
+{
+  "name": "pht@apps/api",
+  "dockerComposeFile": ["../../compose.yaml"],
+  "service": "api",
+  "workspaceFolder": "/workspaces/apps/pht-api/",
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/python/.ssh,type=bind,consistency=cached"
+  ],
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.debugpy",
+        "ms-python.vscode-pylance",
+        "redhat.vscode-yaml",
+        "charliermarsh.ruff",
+        "tamasfe.even-better-toml",
+        "ty.ty-vscode"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.testing.pytestArgs": [
+          "tests"
+        ],
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestEnabled": true
+      }
+    }
+  }
+}

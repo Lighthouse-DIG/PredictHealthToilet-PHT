@@ -1,0 +1,26 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: gather_weather_station_codes
+display_name: Gather Catalonia weather station codes
+version: 1
+type: command
+description: Gather Catalonia weather stations data into a single comprehensive dataset.
+inputs:
+  input_geographic_data_folder:
+    type: uri_folder
+  weather_parameter_to_analyze:
+    type: string
+  cat_geo_codes_table:
+    type: uri_file
+outputs:
+  weather_station_codes:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m CAT.geographic.gather_weather_station_codes
+  --input_geographic_data_folder ${{inputs.input_geographic_data_folder}}
+  --weather_parameter_to_analyze ${{inputs.weather_parameter_to_analyze}}
+  --cat_geo_codes_table ${{inputs.cat_geo_codes_table}}
+  --output_file ${{outputs.weather_station_codes}}

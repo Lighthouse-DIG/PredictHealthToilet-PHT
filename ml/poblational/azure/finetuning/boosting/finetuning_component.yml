@@ -1,0 +1,116 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: finetuning
+display_name: Fine-tuning
+version: 1
+type: command
+
+inputs:
+  train_data:
+    type: uri_file
+  target_column:
+    type: string
+  eval_metric:
+    type: string
+    default: "mae"
+  model_name:
+    type: string
+    default: "model_best_boosting"
+  n_trials:
+    type: integer
+    default: 400
+  random_state:
+    type: integer
+    default: 42
+  severity_quantile:
+    type: number
+    default: 0.90
+  underprediction_lambda:
+    type: number
+    default: 2.0
+  selection_mode:
+    type: string
+    default: "mean_plus_std"
+  stability_alpha:
+    type: number
+    default: 0.25
+  objective:
+    type: string
+    default: "tweedie"
+  tweedie_variance_power:
+    type: number
+    default: 1.2
+  n_estimators:
+    type: string
+    default: "200,400,600,800,1200,1600,2000"
+  max_depth:
+    type: string
+    default: "3,4,5,6,7,8"
+  learning_rate:
+    type: string
+    default: "0.01,0.1"
+  num_leaves:
+    type: string
+    default: "7,15,31,63,127"
+  min_child_samples:
+    type: string
+    default: "10,20,30,50,80,120"
+  reg_alpha:
+    type: string
+    default: "1e-3,1.0"
+  reg_lambda:
+    type: string
+    default: "1e-2,10.0"
+  subsample:
+    type: string
+    default: "0.6,1.0"
+  colsample_bytree:
+    type: string
+    default: "0.6,1.0"
+  max_bin:
+    type: string
+    default: "127,255,511"
+  scaler_x:
+    type: string
+    default: "None"
+  deltas:
+    type: string
+    default: "2,3,4"
+outputs:
+  model_output_folder:
+    type: uri_folder
+
+
+# If a simple environment wants to be used:
+# environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+environment: 
+  build:
+    path: ../../../../docker-context/poblational
+
+code: ../../../models/boosting
+command: >-
+  python -m finetuning.finetuning
+  --train_data ${{inputs.train_data}}
+  --target_column ${{inputs.target_column}}
+  --eval_metric ${{inputs.eval_metric}}
+  --model_output_folder ${{outputs.model_output_folder}}
+  --model_name ${{inputs.model_name}}
+  --n_trials ${{inputs.n_trials}}
+  --random_state ${{inputs.random_state}}
+  --severity_quantile ${{inputs.severity_quantile}}
+  --underprediction_lambda ${{inputs.underprediction_lambda}}
+  --selection_mode ${{inputs.selection_mode}}
+  --stability_alpha ${{inputs.stability_alpha}}
+  --objective ${{inputs.objective}}
+  --tweedie_variance_power ${{inputs.tweedie_variance_power}}
+  --n_estimators ${{inputs.n_estimators}}
+  --max_depth ${{inputs.max_depth}}
+  --learning_rate ${{inputs.learning_rate}}
+  --num_leaves ${{inputs.num_leaves}}
+  --min_child_samples ${{inputs.min_child_samples}}
+  --reg_alpha ${{inputs.reg_alpha}}
+  --reg_lambda ${{inputs.reg_lambda}}
+  --subsample ${{inputs.subsample}}
+  --colsample_bytree ${{inputs.colsample_bytree}}
+  --max_bin ${{inputs.max_bin}}
+  --scaler_x ${{inputs.scaler_x}}
+  --deltas ${{inputs.deltas}}

@@ -1,0 +1,21 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: color_space_methods
+display_name: Color Space Methods
+version: 5
+type: command
+description: Computes color space methods.
+inputs:
+  standard_normal_variable_file:
+    type: uri_file
+ 
+outputs:
+  color_space_methods_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m urine.color_space_methods
+  --input_standard_normal_variable_file ${{inputs.standard_normal_variable_file}}
+  --output_color_space_methods_path ${{outputs.color_space_methods_file}}

@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: prepare_final_data
+display_name: Prepare Data
+version: 1
+type: command
+description: Computes population-normalized census features and filters US and CAT counties based on monthly climate similarity thresholds.
+inputs:
+  usa_full_data_df:
+    type: uri_file
+  cat_full_data_df:
+    type: uri_file
+  beta:
+    type: number
+  k_fail:
+    type: number
+outputs:
+  processed_usa_full_data:
+    type: uri_file
+  processed_cat_full_data:
+    type: uri_file
+code: ../../preprocessing
+environment:
+  build:
+    path: ../../../docker-context/poblational
+command: >-
+  python prepare_final_data.py
+  --usa_full_data_df ${{inputs.usa_full_data_df}}
+  --cat_full_data_df ${{inputs.cat_full_data_df}}
+  --beta ${{inputs.beta}}
+  --k_fail ${{inputs.k_fail}}
+  --processed_usa_full_data ${{outputs.processed_usa_full_data}}
+  --processed_cat_full_data ${{outputs.processed_cat_full_data}}

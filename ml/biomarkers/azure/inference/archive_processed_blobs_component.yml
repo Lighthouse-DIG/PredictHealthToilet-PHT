@@ -1,0 +1,56 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: archive_processed_blobs
+display_name: Archive Processed Blobs
+version: 1
+type: command
+description: Moves processed inference blobs to an archive prefix and appends suffix (copy+delete) using AZURE_STORAGE_CONNECTION_STRING.
+
+inputs:
+  files_manifest:
+    type: uri_file
+  predictions_file:
+    type: uri_file
+
+  archive_enabled:
+    type: boolean
+    default: false
+
+  source_container:
+    type: string
+  source_prefix:
+    type: string
+    default: ""
+
+  archive_prefix:
+    type: string
+    optional: true
+
+  archive_suffix:
+    type: string
+    default: processed
+
+  archive_delete_source:
+    type: boolean
+    default: true
+
+  copy_timeout_seconds:
+    type: integer
+    default: 120
+
+code: ../../inference
+
+environment:
+  build:
+    path: ../../../docker-context/without_tensorflow
+
+command: >-
+  python archive_processed_blobs.py
+  --files_manifest ${{inputs.files_manifest}}
+  --predictions_file ${{inputs.predictions_file}}
+  --archive_enabled ${{inputs.archive_enabled}}
+  --source_container ${{inputs.source_container}}
+  --source_prefix ${{inputs.source_prefix}}
+  $[[--archive_prefix ${{inputs.archive_prefix}}]]
+  --archive_suffix ${{inputs.archive_suffix}}
+  --archive_delete_source ${{inputs.archive_delete_source}}
+  --copy_timeout_seconds ${{inputs.copy_timeout_seconds}}

@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: score
+version: 11
+display_name: Score
+type: command
+inputs:
+  model_input_folder:
+    type: mlflow_model
+  target_column:
+    type: string
+  train_data:
+    type: uri_file
+  test_data:
+    type: uri_file
+outputs:
+  score_output:
+    type: uri_folder
+
+# If a simple environment wants to be used:
+# environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+environment:
+  build:
+    path: ../../../docker-context/without_tensorflow
+
+code: ../../evaluation
+command: >-
+  python score.py 
+  --model_input_folder ${{inputs.model_input_folder}}
+  --target_column ${{inputs.target_column}}
+  --train_data ${{inputs.train_data}}
+  --test_data ${{inputs.test_data}}
+  --score_output ${{outputs.score_output}}

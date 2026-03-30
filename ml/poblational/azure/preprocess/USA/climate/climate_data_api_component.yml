@@ -1,0 +1,29 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: climate_data_api
+display_name: Climate data API
+version: 1
+type: command
+description: Retrieves climate data from Daymet Single Pixel Extraction Tool API
+inputs:
+  input_climate_data_folder:
+    type: uri_folder
+  parameter_to_analyze:
+    type: string
+  start_year:
+    type: integer
+  end_year:
+    type: integer
+outputs:
+  output_folder:
+    type: uri_folder
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.climate.gather_climate_data_from_api
+  --input_climate_data_folder ${{inputs.input_climate_data_folder}}
+  --parameter_to_analyze ${{inputs.parameter_to_analyze}}
+  --start_year ${{inputs.start_year}}
+  --end_year ${{inputs.end_year}}
+  --output_folder ${{outputs.output_folder}}

@@ -1,0 +1,42 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: register_model
+display_name: Register Model
+version: 1
+type: command
+
+inputs:
+  model_folder:
+    type: uri_folder
+  model_name:
+    type: string
+    optional: true
+  model_version:
+    type: string
+    optional: true
+  model_type:
+    type: string
+    default: "custom"
+  target_column:
+    type: string
+    optional: true
+  description:
+    type: string
+    default: ""
+  environment:
+    type: string
+
+code: ../../models/register_model
+
+environment:
+  build:
+    path: ../../../docker-context/poblational
+
+command: >-
+  python register_model.py
+  --model_folder ${{inputs.model_folder}}
+  --model_type ${{inputs.model_type}}
+  $[[--model_name ${{inputs.model_name}}]]
+  $[[--model_version ${{inputs.model_version}}]]
+  $[[--target_column ${{inputs.target_column}}]]
+  --description "${{inputs.description}}"
+  --environment ${{inputs.environment}}

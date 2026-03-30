@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: statistic_features
+display_name: Statistic Features
+version: 5
+type: command
+description: Computes statistic features.
+inputs:
+  color_space_methods_file:
+    type: uri_file
+outputs:
+  statistic_features_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m urine.statistic_features
+  --input_color_space_methods_file ${{inputs.color_space_methods_file}}
+  --output_statistic_features_path ${{outputs.statistic_features_file}}

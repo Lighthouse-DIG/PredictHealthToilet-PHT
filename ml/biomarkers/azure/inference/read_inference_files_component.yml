@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: read_inference_files
+display_name: Read Inference Files
+version: 1
+type: command
+description: Reads inference JSON files from a mounted folder (uri_folder) and emits the urine_reference file for inference.
+inputs:
+  input_inference_folder:
+    type: uri_folder
+outputs:
+  output_inference_data_file:
+    type: uri_file
+  output_urine_reference_file:
+    type: uri_file
+code: ../../inference
+environment:
+  build:
+    path: ../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python read_inference_files.py
+  --input_inference_folder ${{inputs.input_inference_folder}}
+  --output_inference_data_file ${{outputs.output_inference_data_file}}
+  --output_urine_reference_file ${{outputs.output_urine_reference_file}}

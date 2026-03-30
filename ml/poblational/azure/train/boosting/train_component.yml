@@ -1,0 +1,93 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: train
+display_name: Train
+version: 11
+type: command
+
+inputs:
+  train_data:
+    type: uri_file
+  target_column:
+    type: string
+  model_name:
+    type: string
+    default: "model_boosting"
+  objective:
+    type: string
+    default: "tweedie"
+  tweedie_variance_power:
+    type: number
+    default: 1.2
+  n_estimators:
+    type: integer
+    default: 300
+  max_depth:
+    type: integer
+    default: 7
+  learning_rate:
+    type: number
+    default: 0.05
+  num_leaves:
+    type: integer
+    default: 31
+  min_child_samples:
+    type: integer
+    default: 20
+  reg_alpha:
+    type: number
+    default: 0.1
+  reg_lambda:
+    type: number
+    default: 1.0
+  subsample:
+    type: number
+    default: 0.8
+  colsample_bytree:
+    type: number
+    default: 0.8
+  max_bin:
+    type: integer
+    default: 255
+  random_state:
+    type: integer
+    default: 42
+  scaler_x:
+    type: string
+    default: "None"
+  deltas:
+    type: string
+    default: "2,3,4"
+
+outputs:
+  model_output_folder:
+    type: uri_folder
+
+
+# If a simple environment wants to be used:
+# environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+environment: 
+  build:
+    path: ../../../../docker-context/poblational
+
+code: ../../../models/boosting
+command: >-
+  python -m train.train
+  --train_data ${{inputs.train_data}}
+  --target_column ${{inputs.target_column}}
+  --model_output_folder ${{outputs.model_output_folder}}
+  --model_name ${{inputs.model_name}}
+  --objective ${{inputs.objective}}
+  --tweedie_variance_power ${{inputs.tweedie_variance_power}}
+  --n_estimators ${{inputs.n_estimators}}
+  --max_depth ${{inputs.max_depth}}
+  --learning_rate ${{inputs.learning_rate}}
+  --num_leaves ${{inputs.num_leaves}}
+  --min_child_samples ${{inputs.min_child_samples}}
+  --reg_alpha ${{inputs.reg_alpha}}
+  --reg_lambda ${{inputs.reg_lambda}}
+  --subsample ${{inputs.subsample}}
+  --colsample_bytree ${{inputs.colsample_bytree}}
+  --max_bin ${{inputs.max_bin}}
+  --random_state ${{inputs.random_state}}
+  --scaler_x ${{inputs.scaler_x}}
+  --deltas ${{inputs.deltas}}

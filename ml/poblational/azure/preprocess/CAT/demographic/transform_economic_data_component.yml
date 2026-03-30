@@ -1,0 +1,32 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: transform_economic_data
+display_name: Economic data transformation
+version: 1
+type: command
+description: Prepare the economic dataset according to the required structure and variables for analysis
+inputs:
+  cat_geo_codes_table:
+    type: uri_file
+  input_demographic_data_folder:
+    type: uri_folder
+  demographic_parameter_to_analyze:
+    type: string
+  perform_prefilter:
+    type: boolean
+  last_year:
+    type: boolean
+outputs:
+  cat_economic:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m CAT.demographic.transform_economic_data
+  --cat_geo_codes_table ${{inputs.cat_geo_codes_table}}
+  --input_demographic_data_folder ${{inputs.input_demographic_data_folder}}
+  --demographic_parameter_to_analyze ${{inputs.demographic_parameter_to_analyze}}
+  --perform_prefilter ${{inputs.perform_prefilter}}
+  --last_year ${{inputs.last_year}}
+  --output_file ${{outputs.cat_economic}}

@@ -1,0 +1,11 @@
+name: csv_to_mltable
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - azure-ai-ml
+      - pandas
+      - pyarrow
+      - pyyaml

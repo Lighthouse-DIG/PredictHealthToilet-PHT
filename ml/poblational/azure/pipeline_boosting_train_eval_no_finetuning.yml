@@ -1,0 +1,162 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: pipeline_boosting_train_eval_no_finetuning
+description: Train-score-eval pipeline with local pipeline components
+inputs:
+  # -------- Constants ---------
+  environment: dev
+  model_name: "model_boosting"
+  target_column: weekly_county_tot_hri_agg
+  # -------- Filter months ---------
+  start_month: 6
+  end_month: 9
+
+  # -------- Boosting parameters ---------
+  objective: "tweedie"
+  tweedie_variance_power: 1.2
+  n_estimators: 300
+  max_depth: 7
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 20
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  subsample: 0.8
+  colsample_bytree: 0.8
+  max_bin: 255
+  random_state: 42
+  scaler_x: "None"
+  deltas: "2,3,4"
+
+  # Evaluation
+  eval_metric: "mae"
+
+  # Model register
+  model_type: "custom"
+  model_version: "5"
+
+  # -------- Raw Data Folders/Files ---------
+  ####### USA folders #######
+  usa_hri_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/USA/HRI/
+  usa_demographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/USA/demographic/
+  usa_climate_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/USA/climate/
+  ####### CAT folders #######
+  cat_hri_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/HRI/
+  cat_geographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/geographic/
+  cat_demographic_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/demographic/
+  cat_climate_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/poblational/CAT/climate/
+  #############################
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+    mode: upload
+  preprocessed_data_folder:
+    type: uri_folder
+    mode: rw_mount # <-- faster for large outputs, supported on most Azure ML compute clusters (not on all targets)
+                   #     If not supported, fall back to upload
+  trained_model_folder:
+    type: uri_folder
+    mode: upload
+  scoring_report_folder:
+    type: uri_folder
+    mode: upload
+  evaluation_report_folder:
+    type: uri_folder
+    mode: upload
+jobs:
+  preprocess_job:
+    type: pipeline
+    component: ./preprocess/preprocess_pipeline.yml
+    inputs:
+      usa_hri_data_folder: ${{parent.inputs.usa_hri_data_folder}}
+      usa_demographic_data_folder: ${{parent.inputs.usa_demographic_data_folder}}
+      usa_climate_data_folder: ${{parent.inputs.usa_climate_data_folder}}
+      cat_hri_data_folder: ${{parent.inputs.cat_hri_data_folder}}
+      cat_demographic_data_folder: ${{parent.inputs.cat_demographic_data_folder}}
+      cat_geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+      cat_climate_data_folder: ${{parent.inputs.cat_climate_data_folder}}
+      target_column: ${{parent.inputs.target_column}}
+    outputs:
+      preprocessed_data_folder: ${{parent.outputs.preprocessed_data_folder}}
+      data_quality_report_folder: ${{parent.outputs.data_quality_report_folder}}
+
+  feature_engineering_job:
+    type: pipeline
+    component: ./feature_engineering/boosting/feature_engineering_pipeline.yml
+    inputs:
+      processed_usa_full_data: ${{parent.jobs.preprocess_job.outputs.processed_usa_full_data }}
+      processed_cat_full_data: ${{parent.jobs.preprocess_job.outputs.processed_cat_full_data }}
+      start_month: ${{parent.inputs.start_month}}
+      end_month: ${{parent.inputs.end_month}}
+    # outputs:
+    #   usa_train_data: ${{parent.outputs.usa_train_data}}
+    #   cat_test_data: ${{parent.outputs.cat_test_data}}  
+  
+  train_job:
+    type: pipeline
+    component: ./train/boosting/train_pipeline.yml
+    inputs:
+      train_data: ${{parent.jobs.feature_engineering_job.outputs.usa_train_data }}
+      target_column: ${{parent.inputs.target_column}}
+      model_name: ${{parent.inputs.model_name}}
+      # Booster params
+      objective: ${{parent.inputs.objective}}
+      tweedie_variance_power: ${{parent.inputs.tweedie_variance_power}}
+      n_estimators: ${{parent.inputs.n_estimators}}
+      max_depth: ${{parent.inputs.max_depth}}
+      learning_rate: ${{parent.inputs.learning_rate}}
+      num_leaves: ${{parent.inputs.num_leaves}}
+      min_child_samples: ${{parent.inputs.min_child_samples}}
+      reg_alpha: ${{parent.inputs.reg_alpha}}
+      reg_lambda: ${{parent.inputs.reg_lambda}}
+      subsample: ${{parent.inputs.subsample}}
+      colsample_bytree: ${{parent.inputs.colsample_bytree}}
+      max_bin: ${{parent.inputs.max_bin}}
+      random_state: ${{parent.inputs.random_state}}
+      scaler_x: ${{parent.inputs.scaler_x}}
+      deltas: ${{parent.inputs.deltas}}
+      # Register params
+      model_version: ${{parent.inputs.model_version}}
+      model_type: ${{parent.inputs.model_type}}
+      environment: ${{parent.inputs.environment}}
+    outputs:
+      model_output_folder: ${{parent.outputs.trained_model_folder}}
+
+  evaluate_job:
+    type: pipeline
+    component: ./evaluate/boosting/evaluate_pipeline.yml
+    inputs:
+      train_data: ${{parent.jobs.feature_engineering_job.outputs.usa_train_data }}
+      target_column: ${{parent.inputs.target_column}}
+      model_input_folder: ${{parent.jobs.train_job.outputs.model_output_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      eval_metric: ${{parent.inputs.eval_metric}}
+      deltas: ${{parent.inputs.deltas}}
+    outputs:
+      eval_output: ${{parent.outputs.evaluation_report_folder}}
+
+  score_job:
+    type: pipeline
+    component: ./score/boosting/score_pipeline.yml
+    inputs:
+      test_data: ${{parent.jobs.feature_engineering_job.outputs.cat_test_data }}
+      target_column: ${{parent.inputs.target_column}}
+      model_input_folder: ${{parent.jobs.train_job.outputs.model_output_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      deltas: ${{parent.inputs.deltas}}
+    outputs:
+      scoring_report_folder: ${{parent.outputs.scoring_report_folder}}

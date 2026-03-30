@@ -1,0 +1,18 @@
+{
+  "name": "pht@apps/webapp",
+  "dockerComposeFile": ["../../compose.yaml"],
+  "service": "webapp",
+  "workspaceFolder": "/workspaces/apps/pht-webapp/",
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/python/.ssh,type=bind,consistency=cached"
+  ],
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+      ],
+      "settings": {
+      }
+    }
+  }
+}

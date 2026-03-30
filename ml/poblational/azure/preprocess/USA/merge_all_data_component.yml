@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: merge_all_data
+display_name: Merge All Data Tables
+version: 1
+type: command
+description: Merges HRI and demographic data into a single comprehensive dataset.
+inputs:
+  left_data_file:
+    type: uri_file
+  right_data_file:
+    type: uri_file
+outputs:
+  full_data_df:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/poblational
+command: >-
+  python -m USA.merge_all_data
+  --left_data_file ${{inputs.left_data_file}}
+  --right_data_file ${{inputs.right_data_file}}
+  --output_file ${{outputs.full_data_df}}

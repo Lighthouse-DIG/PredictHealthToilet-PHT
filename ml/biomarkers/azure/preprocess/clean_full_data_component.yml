@@ -1,0 +1,30 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: Clean full data
+display_name: Clean full data component.
+version: 6
+type: command
+description: Cleans Cleans NaN and inf in the dataset
+  
+inputs:
+  full_data_df:
+    type: uri_file
+  target_column:
+    type: string
+  scaling_strategy:
+    type: string
+    enum:
+      - standard
+      - minmax
+      - robust
+    default: standard
+outputs:
+  processed_full_data:
+    type: uri_file
+code: ../../preprocessing
+environment:
+  build:
+    path: ../../../docker-context/without_tensorflow
+command: >-
+  python normalize.py
+  --full_data_df ${{inputs.full_data_df}}
+  --processed_full_data ${{outputs.processed_full_data}}

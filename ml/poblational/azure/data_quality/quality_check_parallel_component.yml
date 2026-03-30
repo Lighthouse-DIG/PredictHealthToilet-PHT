@@ -1,0 +1,38 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: data_quality_parallel
+display_name: Data quality - per CSV
+version: 1
+type: command
+description: Run quality checks for each CSV inside an input folder
+
+inputs:
+  data_folder:
+    type: uri_folder
+  skip_rows:
+    type: string
+    default: "-1"  # No rows to skip by default
+  activate_data_quality:
+    type: boolean
+    default: false
+
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+
+code: ../../preprocessing
+environment: 
+  build:
+    path: ../../../docker-context/poblational
+command: >-
+  bash -c '
+  if [ "${{inputs.activate_data_quality}}" = "true" ]; then
+    python -m quality_check.quality_check_parallel \
+      --input_dir ${{inputs.data_folder}} \
+      --skip_rows ${{inputs.skip_rows}} \
+      --activate_data_quality ${{inputs.activate_data_quality}} \
+      --output_dir ${{outputs.data_quality_report_folder}};
+  else
+    echo "Data quality check skipped (activate_data_quality=false)";
+    mkdir -p ${{outputs.data_quality_report_folder}};
+    echo "skipped" > ${{outputs.data_quality_report_folder}}/SKIPPED.txt;
+  fi'

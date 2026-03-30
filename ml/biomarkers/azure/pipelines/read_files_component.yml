@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: read_urine_files
+display_name: Read Urine
+version: 7
+type: command
+description: Reads urine
+inputs:
+  urine_data_folder:
+    type: uri_folder
+  target_column:         
+    type: string
+outputs:
+  urine_data_file:
+    type: uri_file
+code: ../../preprocessing
+environment:
+  build:
+    path: ../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m read_files
+  --input_urine_data_folder ${{inputs.urine_data_folder}}
+  --output_urine_data_file ${{outputs.urine_data_file}}
+  --target_column ${{inputs.target_column}}

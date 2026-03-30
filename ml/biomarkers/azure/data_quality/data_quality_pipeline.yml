@@ -1,0 +1,49 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: data_quality_pipeline
+display_name: Data Quality Pipeline
+version: 9
+type: pipeline
+description: Wrapper pipeline that runs the data quality components.
+# --------- PIPELINE PINS ----------
+inputs:
+  urine_data_file:
+    type: uri_file
+  processed_full_data:
+    type: uri_file
+  activate_data_quality: 
+    type: boolean
+    default: false
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+# ------------------------
+jobs:
+  quality_check_urine_data:
+    type: command
+    component: ./quality_check_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      raw_data_path: ${{parent.inputs.urine_data_file}}
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+
+  quality_check_processed_full_data:
+    type: command
+    component: ./quality_check_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      raw_data_path: ${{parent.inputs.processed_full_data}}
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+ 
+
+  gather_all_reports:
+    type: command
+    component: ./gather_data_quality_reports.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      urine_report_folder: ${{parent.jobs.quality_check_urine_data.outputs.data_quality_report_folder}}
+      processed_full_data_report_folder: ${{parent.jobs.quality_check_processed_full_data.outputs.data_quality_report_folder}}
+    outputs:
+      all_reports_folder: ${{parent.outputs.data_quality_report_folder}}

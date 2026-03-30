@@ -1,0 +1,59 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: preprocess_pipeline
+display_name: Preprocess Urine Pipeline
+version: 6
+type: pipeline
+description: Wrapper pipeline that runs the preprocess of urine components.
+# --------- PIPELINE PINS ----------
+inputs:
+  urine_data_file:
+    type: uri_file
+  target_column:
+    type: string
+outputs:
+  full_data_df:
+    type: uri_file
+# ------------------------
+jobs:
+  filtered_change_point_urine_step:
+    type: command
+    component: ./urine/filtered_change_point_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      urine_data_file: ${{parent.inputs.urine_data_file}}
+
+  standard_normal_variable_urine_step:
+    type: command
+    component: ./urine/standard_normal_variable_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      filtered_change_point_file: ${{parent.jobs.filtered_change_point_urine_step.outputs.filtered_change_point_urine_file}}
+
+  color_space_methods_urine_step:
+    type: command
+    component: ./urine/color_space_methods_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      standard_normal_variable_file: ${{parent.jobs.standard_normal_variable_urine_step.outputs.standard_normal_variable_file}}
+
+  statistic_features_urine_step:
+    type: command
+    component: ./urine/statistic_features_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      color_space_methods_file: ${{parent.jobs.color_space_methods_urine_step.outputs.color_space_methods_file}}
+
+  dtc_urine_step:
+    type: command
+    component: ./urine/dtc_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      statistic_features_file: ${{parent.jobs.statistic_features_urine_step.outputs.statistic_features_file}}
+      target_column: ${{parent.inputs.target_column}}
+    outputs:
+      dtc_file: ${{parent.outputs.full_data_df}}

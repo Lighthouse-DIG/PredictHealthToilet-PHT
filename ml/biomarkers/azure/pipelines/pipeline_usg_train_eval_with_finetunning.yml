@@ -1,0 +1,164 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: pipeline_usg_train_eval_with_finetunning
+description: pipeline_usg_train_eval_with_finetunning components
+inputs:
+  # -------- Constants ---------
+  environment: dev
+  target_column: gold_usg
+  train_fraction: 0.8
+  shuffle: true
+  random_seed: 42
+  random_state: 42
+  max_evals: 400
+  early_stop_rounds: 1000
+  early_stop_delta: 0.0005
+  k_fold: 5
+  activate_data_quality: false
+  # -------- Defaults ---------
+  model_name: model_USG
+
+
+  # -------- Raw Data Folders/Files ---------
+  urine_data_folder:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/data/urine
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+    mode: upload
+  preprocessed_data_folder:
+    type: uri_folder
+    mode: upload
+  trained_model_folder:
+    type: mlflow_model
+    mode: upload
+  processed_full_data:
+    type: uri_file
+    mode: upload
+  scoring_report_folder:
+    type: uri_folder
+    mode: upload
+  rai_insights_dashboard:
+    type: uri_folder
+    mode: upload
+jobs:
+
+  read_files_step:
+    type: command
+    component: ./read_files_component.yml
+    compute: azureml:cluster-hpe
+    # Relationship arrows between pins/data (<PIN_NAME>: <DATA>)
+    inputs:
+      urine_data_folder: ${{parent.inputs.urine_data_folder}}
+      target_column: ${{parent.inputs.target_column}}
+
+  preprocess_job:
+    type: pipeline
+    component: ../preprocess/preprocess_pipeline.yml
+    inputs:
+      urine_data_file: ${{parent.jobs.read_files_step.outputs.urine_data_file}}
+      target_column: ${{parent.inputs.target_column}}
+
+  data_quality_job:
+    type: pipeline
+    component: ../data_quality/data_quality_pipeline.yml
+    inputs:
+      urine_data_file: ${{parent.jobs.read_files_step.outputs.urine_data_file}}
+      processed_full_data: ${{parent.jobs.clean_full_data_step.outputs.processed_full_data}}
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+    outputs:
+      data_quality_report_folder: ${{parent.outputs.data_quality_report_folder}}
+
+  clean_full_data_step:
+    type: command
+    component: ../preprocess/clean_full_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      full_data_df: ${{parent.jobs.preprocess_job.outputs.full_data_df}}
+      target_column: ${{parent.inputs.target_column}}
+    outputs:
+      processed_full_data: ${{parent.outputs.processed_full_data}}
+
+  gather_generated_data_step:
+    type: command
+    component: ../preprocess/gather_generated_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      processed_full_data: ${{parent.jobs.clean_full_data_step.outputs.processed_full_data}}
+    outputs:
+      preprocessed_data_folder: ${{parent.outputs.preprocessed_data_folder}}
+
+  train_test_split_step:
+    type: command
+    component: ../train/train_test_split_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      processed_full_data: ${{parent.jobs.clean_full_data_step.outputs.processed_full_data}}
+      target_column: ${{parent.inputs.target_column}}
+      train_fraction: ${{parent.inputs.train_fraction}}
+      shuffle: ${{parent.inputs.shuffle}}
+      random_seed: ${{parent.inputs.random_seed}}
+  
+  train_xgb_job:
+    type: pipeline
+    component: ../train/usg/train_pipeline.yml
+    inputs:
+      train_data: ${{parent.jobs.train_test_split_step.outputs.train_data}}
+      target_column: ${{parent.inputs.target_column}}
+      max_evals: ${{parent.inputs.max_evals}}
+      early_stop_rounds: ${{parent.inputs.early_stop_rounds}}
+      early_stop_delta: ${{parent.inputs.early_stop_delta}}
+      k_fold: ${{parent.inputs.k_fold}}
+      random_state: ${{parent.inputs.random_state}}
+      model_name: ${{parent.inputs.model_name}}
+      environment: ${{parent.inputs.environment}}
+    outputs:
+      model_output_folder: ${{parent.outputs.trained_model_folder}}
+  score_job:
+    type: pipeline
+    component: ../score/score_pipeline.yml
+    inputs:
+      train_data: ${{parent.jobs.train_test_split_step.outputs.train_data}}
+      test_data: ${{parent.jobs.train_test_split_step.outputs.test_data}}
+      target_column: ${{parent.inputs.target_column}}
+      model_input_folder: ${{parent.jobs.train_xgb_job.outputs.model_output_folder}}
+      
+    outputs:
+      scoring_report_folder: ${{parent.outputs.scoring_report_folder}}
+
+  train_to_mltable:
+    type: command
+    component: ../rai/csv_to_mltable_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      csv_input: ${{parent.jobs.train_test_split_step.outputs.train_data}}
+      model_input: ${{parent.jobs.train_xgb_job.outputs.model_output_folder}}
+      target_column: ${{parent.inputs.target_column}}
+
+  test_to_mltable:
+    type: command
+    component: ../rai/csv_to_mltable_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      csv_input: ${{parent.jobs.train_test_split_step.outputs.test_data}}
+      model_input: ${{parent.jobs.train_xgb_job.outputs.model_output_folder}}
+      target_column: ${{parent.inputs.target_column}}
+
+  rai_pipeline:
+    type: pipeline
+    component: ../rai/rai_tabular_pipeline.yml
+    inputs:
+      title: RAI Dashboard
+      task_type: regression
+      model_input: ${{parent.jobs.train_xgb_job.outputs.model_output_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      environment: ${{parent.inputs.environment}}
+      train_dataset: ${{parent.jobs.train_to_mltable.outputs.mltable_output}}
+      test_dataset: ${{parent.jobs.test_to_mltable.outputs.mltable_output}}
+      target_column_name: ${{parent.inputs.target_column}}
+      comment: "RAI explanation"
+      use_model_dependency: true
+      
+    outputs:
+      rai_insights_dashboard: ${{parent.outputs.rai_insights_dashboard}}

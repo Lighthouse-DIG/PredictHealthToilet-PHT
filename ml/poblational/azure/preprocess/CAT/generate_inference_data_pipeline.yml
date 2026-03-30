@@ -1,0 +1,127 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: inference_data_pipeline
+display_name: Inference Data Pipeline
+version: 1
+type: pipeline
+description: Wrapper pipeline that runs the inference data component.
+
+inputs:
+  geographic_data_folder:
+    type: uri_folder
+  demographic_data_folder:
+    type: uri_folder
+  climate_data_folder:
+    type: uri_folder
+outputs:
+  updated_climate_folder:
+    type: uri_folder
+  inference_full_data_df:
+    type: uri_file
+# ------------------------
+jobs:
+  # ----------------------- GEO CODES STEPS --------------------------
+  gather_cat_geo_codes_step:
+    type: command
+    component: ./geographic/gather_cat_geo_codes_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      input_geographic_data_folder: ${{parent.inputs.geographic_data_folder}}
+      region_parameter_to_analyze: "region_divisions"
+      municipality_parameter_to_analyze: "municipality_divisions"
+      parameter_to_filter: "cat_geo_codes"
+
+  # ----------------------- WEATHER STATION CODES STEPS ---------------
+  gather_weather_station_codes_step:
+    type: command
+    component: ./geographic/gather_weather_station_codes_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      input_geographic_data_folder: ${{parent.inputs.geographic_data_folder}}
+      weather_parameter_to_analyze: "weather_stations"
+      cat_geo_codes_table: ${{parent.jobs.gather_cat_geo_codes_step.outputs.cat_geo_codes}}
+
+  # ----------------------- CLIMATE STEPS --------------------------
+  get_last_weekly_climate_data_step:
+    type: command
+    component: ./climate/inference/last_week_climate_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      input_climate_data_folder: ${{parent.inputs.climate_data_folder}}
+      climate_parameter_to_analyze: "metrics"
+    outputs:
+      output_folder: ${{parent.outputs.updated_climate_folder}}
+
+  get_weekly_climate_predictions_step:
+    type: command
+    component: ./climate/inference/weekly_climate_predictions_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      input_geographic_data_folder: ${{parent.inputs.geographic_data_folder}}
+      parameter_to_analyze: "cat_region_codes"
+
+  transform_climate_data_step:
+    type: command
+    component: ./climate/inference/transform_inference_climate_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      input_climate_data_folder: ${{parent.inputs.climate_data_folder}}
+      climate_parameter_to_analyze: "metrics"
+      weather_station_codes_table: ${{parent.jobs.gather_weather_station_codes_step.outputs.weather_station_codes}}
+      climate_inference_table: ${{parent.jobs.get_weekly_climate_predictions_step.outputs.df_climate_inference}}
+      output_folder: ${{parent.jobs.get_last_weekly_climate_data_step.outputs.output_folder}}
+
+
+  # ----------------------- DEMOGRAPHIC STEPS --------------------------
+  transform_demographic_data_step:
+    type: command
+    component: ./demographic/transform_demographic_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      cat_geo_codes_table: ${{parent.jobs.gather_cat_geo_codes_step.outputs.cat_geo_codes}}
+      input_demographic_data_folder: ${{parent.inputs.demographic_data_folder}}
+      demographic_parameter_to_analyze: "census"
+      perform_prefilter: true
+      last_year: true
+
+  transform_economic_data_step:
+    type: command
+    component: ./demographic/transform_economic_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      cat_geo_codes_table: ${{parent.jobs.gather_cat_geo_codes_step.outputs.cat_geo_codes}}
+      input_demographic_data_folder: ${{parent.inputs.demographic_data_folder}}
+      demographic_parameter_to_analyze: "economic"
+      perform_prefilter: true
+      last_year: true
+
+  merge_demographic_data_step:
+    type: command
+    component: ./demographic/merge_demographic_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      cat_census_file: ${{parent.jobs.transform_demographic_data_step.outputs.cat_census}}
+      cat_economic_file: ${{parent.jobs.transform_economic_data_step.outputs.cat_economic}}
+
+# --------------------------- FINAL MERGE STEP ------------------------------ clima + demografico
+
+  merge_demographic_with_climate_data_step:
+    type: command
+    component: ./merge_all_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      left_data_file: ${{parent.jobs.transform_climate_data_step.outputs.weekly_climate_inference_data}}
+      right_data_file: ${{parent.jobs.merge_demographic_data_step.outputs.cat_demographic_data}}
+
+  filter_final_data_step:
+    type: command
+    component: ./filter_table.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      data_file: ${{parent.jobs.merge_demographic_with_climate_data_step.outputs.cat_full_data_df}}
+      region: "CAT"
+    outputs:
+      output_file: ${{parent.outputs.inference_full_data_df}}

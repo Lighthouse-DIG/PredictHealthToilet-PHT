@@ -1,0 +1,133 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: preprocess_pipeline
+display_name: Preprocess Pipeline
+version: 1
+type: pipeline
+description: Wrapper pipeline that runs the preprocess components.
+# --------- PINS DE LA PIPELINE ----------
+inputs:
+  usa_hri_data_folder: 
+    type: uri_folder
+  usa_demographic_data_folder: 
+    type: uri_folder
+  usa_climate_data_folder: 
+    type: uri_folder
+  cat_hri_data_folder: 
+    type: uri_folder
+  cat_geographic_data_folder: 
+    type: uri_folder
+  cat_demographic_data_folder: 
+    type: uri_folder
+  cat_climate_data_folder: 
+    type: uri_folder
+  target_column:
+    type: string
+  activate_data_quality:
+    type: boolean
+    default: true
+outputs:
+  preprocessed_data_folder:
+    type: uri_folder
+  data_quality_report_folder:
+    type: uri_folder
+  processed_usa_full_data:
+    type: uri_file
+  processed_cat_full_data:
+    type: uri_file
+# ------------------------
+jobs:
+# ------------------------ USA
+  generate_usa_full_data_step:
+    type: pipeline
+    component: ./USA/generate_full_data_pipeline.yml
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      hri_data_folder: ${{parent.inputs.usa_hri_data_folder}}
+      demographic_data_folder: ${{parent.inputs.usa_demographic_data_folder}}
+      climate_data_folder: ${{parent.inputs.usa_climate_data_folder}}
+  
+  usa_data_quality_job:
+    type: pipeline
+    component: ../data_quality/data_quality_usa_pipeline.yml
+    inputs:
+      hri_data_folder: ${{parent.inputs.usa_hri_data_folder}}
+      demographic_data_folder: ${{parent.inputs.usa_demographic_data_folder}}
+      climate_data_folder: ${{parent.inputs.usa_climate_data_folder}}
+      full_data_df: ${{parent.jobs.generate_usa_full_data_step.outputs.full_data_df}}
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+    outputs:
+      data_quality_report_folder: ${{parent.outputs.data_quality_report_folder}}
+
+# ------------------------ CAT
+  generate_cat_full_data_step:
+    type: pipeline
+    component: ./CAT/generate_full_data_pipeline.yml
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      hri_data_folder: ${{parent.inputs.cat_hri_data_folder}}
+      geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+      demographic_data_folder: ${{parent.inputs.cat_demographic_data_folder}}
+      climate_data_folder: ${{parent.inputs.cat_climate_data_folder}}
+  
+  # cat_data_quality_job:
+  #   type: pipeline
+  #   component: ../data_quality/data_quality_usa_pipeline.yml
+  #   inputs:
+  #     hri_data_folder: ${{parent.inputs.hri_data_folder}}
+  #     demographic_data_folder: ${{parent.inputs.demographic_data_folder}}
+  #     climate_data_folder: ${{parent.inputs.climate_data_folder}}
+  #     full_data_df: ${{parent.jobs.generate_usa_full_data_step.outputs.full_data_df}}
+  #   outputs:
+  #     data_quality_report_folder: ${{parent.outputs.data_quality_report_folder}}
+
+  # ------------------------ PREPARE FINAL DATA
+  prepare_final_data_step:
+    type: command
+    component: ./prepare_final_data_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      usa_full_data_df: ${{parent.jobs.generate_usa_full_data_step.outputs.full_data_df}}
+      cat_full_data_df: ${{parent.jobs.generate_cat_full_data_step.outputs.cat_full_data_df}}
+      beta: 3
+      k_fail: 2
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+    outputs:
+      processed_usa_full_data: ${{parent.outputs.processed_usa_full_data}}
+      processed_cat_full_data: ${{parent.outputs.processed_cat_full_data}}
+  
+  # normalize_step:
+  #   type: command
+  #   component: ./normalize_component.yml
+  #   compute: azureml:cluster-hpe
+  #   # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+  #   inputs:
+  #     full_data_df: ${{parent.jobs.prepare_final_data_step.outputs.processed_usa_full_data}}
+  #     target_column: ${{parent.inputs.target_column}}
+  #   # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+  #   outputs:
+  #     processed_full_data: ${{parent.outputs.processed_full_data}}
+  # train_test_split_step:
+  #   type: command
+  #   component: ./train_test_split_component.yml
+  #   compute: azureml:cluster-hpe
+  #   # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+  #   inputs:
+  #     processed_full_data: ${{parent.jobs.normalize_step.outputs.processed_full_data}} # NOMBRE DEL PIN DEL OUTPUT DEL COMPONENTE
+  #     target_column: ${{parent.inputs.target_column}}
+  #   # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+  #   outputs:
+  #     train_data: ${{parent.outputs.train_data}}
+  #     test_data: ${{parent.outputs.test_data}}
+
+  gather_generated_data_step:
+    type: command
+    component: ./gather_generated_data_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+    inputs:
+      processed_usa_full_data: ${{parent.jobs.prepare_final_data_step.outputs.processed_usa_full_data}}
+      processed_cat_full_data: ${{parent.jobs.prepare_final_data_step.outputs.processed_cat_full_data}}
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+    outputs:
+      preprocessed_data_folder: ${{parent.outputs.preprocessed_data_folder}}

@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: filtered_change_point_data
+display_name: Filtered Change Point Data
+version: 5
+type: command
+description: Computes filtered change point data.
+inputs:
+  urine_data_file:
+    type: uri_file
+outputs:
+  filtered_change_point_urine_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m urine.filtered_change_point
+  --input_urine_data_file ${{inputs.urine_data_file}}
+  --output_filtered_change_point_path ${{outputs.filtered_change_point_urine_file}}

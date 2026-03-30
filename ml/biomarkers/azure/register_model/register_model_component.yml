@@ -1,0 +1,43 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: register_model
+display_name: Register Model
+version: 4
+type: command
+
+inputs:
+  model_folder:
+    type: uri_folder
+  model_name:
+    type: string
+    optional: true
+  model_version:
+    type: string
+    optional: true
+  target_column:
+    type: string
+    optional: true
+  environment:
+    type: string
+    optional: true
+  append_env_suffix:
+    type: boolean
+    default: false
+  description:
+    type: string
+    default: ""
+
+code: ../../models/register_model
+
+environment:
+  build:
+    path: ../../../docker-context/without_tensorflow
+
+command: >-
+  python register_model.py
+  --model_folder ${{inputs.model_folder}}
+  $[[--model_name ${{inputs.model_name}}]]
+  $[[--model_version ${{inputs.model_version}}]]
+  $[[--target_column ${{inputs.target_column}}]]
+  $[[--environment ${{inputs.environment}}]]
+  --append_env_suffix ${{inputs.append_env_suffix}}
+  --description "${{inputs.description}}"

@@ -1,0 +1,17 @@
+.venv/
+.env
+__pycache__/
+__pypackages__/
+.ipynb_checkpoints/
+.vscode/
+
+*/data/output/
+notebooks/
+sandbox/
+.devcontainer/
+requirements.txt
+
+# uv
+uv.lock
+pyproject.toml
+.python-version

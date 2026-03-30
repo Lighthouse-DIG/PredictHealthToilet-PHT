@@ -1,0 +1,24 @@
+# Gathering all preprocessing data in a single folder
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: digital_twin_inference
+display_name: Digital Twin Inference
+version: 1
+type: command
+description: Computes the dehydration state and recommendation for the Digital Twin process
+inputs:
+  dehydration_state_input_data_file:
+    type: uri_file
+  recommendation_input_data_file:
+    type: uri_file
+outputs:
+  dehydration_state_output_predictions_file:
+    type: uri_file
+code: ../../../inference
+environment:
+  build:
+    path: ../../../../docker-context/digital_twin_state_machine
+command: >-
+  python -m digital_twin.state_machine.inference
+  --dehydration_state_input_data_file ${{inputs.dehydration_state_input_data_file}}
+  --recommendation_input_data_file ${{inputs.recommendation_input_data_file}}
+  --dehydration_state_output_predictions_file ${{outputs.dehydration_state_output_predictions_file}}

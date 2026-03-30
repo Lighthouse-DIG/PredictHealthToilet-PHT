@@ -1,0 +1,27 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: create_model_info
+display_name: Create Model Info
+version: 3
+type: command
+description: Create model_info.json for RAI components.
+inputs:
+  model_input:
+    type: mlflow_model
+  model_name:
+    type: string
+  environment:
+    type: string
+    default: ""
+outputs:
+  model_info_output:
+    type: uri_folder
+code: .
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu20.04
+  #conda_file: conda.yml
+command: >-
+  python create_model_info.py
+  --model_input ${{inputs.model_input}}
+  --model_name ${{inputs.model_name}}
+  --environment ${{inputs.environment}}
+  --model_info_output ${{outputs.model_info_output}}

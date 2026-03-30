@@ -1,0 +1,97 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: rai_tabular_pipeline
+display_name: RAI Tabular Pipeline
+version: 7
+type: pipeline
+description: Wrapper pipeline that builds the RAI insights dashboard.
+inputs:
+  model_input:
+    type: mlflow_model
+  model_name:
+    type: string
+  environment:
+    type: string
+    default: ""
+  train_dataset:
+    type: mltable
+  test_dataset:
+    type: mltable
+  target_column_name:
+    type: string
+  task_type:
+    type: string
+    default: regression
+  title:
+    type: string
+    default: RAI Dashboard
+  comment:
+    type: string
+    default: RAI explanation
+  use_model_dependency:
+    type: boolean
+    default: false
+outputs:
+  rai_insights_dashboard:
+    type: uri_folder
+    mode: upload
+
+jobs:
+  create_model_info_step:
+    type: command
+    component: ./create_model_info_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      model_input: ${{parent.inputs.model_input}}
+      model_name: ${{parent.inputs.model_name}}
+      environment: ${{parent.inputs.environment}}
+
+  rai_constructor:
+    type: command
+    component: azureml://registries/azureml/components/rai_tabular_insight_constructor/labels/latest
+    compute: azureml:cluster-hpe
+    environment:
+      image: mcr.microsoft.com/azureml/responsibleai-tabular:latest
+      #conda_file: ./rai_conda.yml  
+    inputs:
+      title: ${{parent.inputs.title}}
+      task_type: ${{parent.inputs.task_type}}
+      model_info_path: ${{parent.jobs.create_model_info_step.outputs.model_info_output}}
+      train_dataset: ${{parent.inputs.train_dataset}}
+      test_dataset: ${{parent.inputs.test_dataset}}
+      target_column_name: ${{parent.inputs.target_column_name}}
+      use_model_dependency: ${{parent.inputs.use_model_dependency}}
+
+  rai_error_analysis:
+    type: command
+    component: azureml://registries/azureml/components/rai_tabular_erroranalysis/labels/latest
+    compute: azureml:cluster-hpe
+    environment:
+      image: mcr.microsoft.com/azureml/responsibleai-tabular:latest
+      #conda_file: ./rai_conda.yml
+    inputs:
+      rai_insights_dashboard: ${{parent.jobs.rai_constructor.outputs.rai_insights_dashboard}}
+
+  rai_explanation:
+    type: command
+    component: azureml://registries/azureml/components/rai_tabular_explanation/labels/latest
+    compute: azureml:cluster-hpe
+    environment:
+      image: mcr.microsoft.com/azureml/responsibleai-tabular:latest
+      #conda_file: ./rai_conda.yml
+    inputs:
+      rai_insights_dashboard: ${{parent.jobs.rai_constructor.outputs.rai_insights_dashboard}}
+      comment: ${{parent.inputs.comment}}
+
+  rai_gather:
+    type: command
+    component: azureml://registries/azureml/components/rai_tabular_insight_gather/labels/latest
+    compute: azureml:cluster-hpe
+    environment:
+      image: mcr.microsoft.com/azureml/responsibleai-tabular:latest
+      #conda_file: ./rai_conda.yml
+    inputs:
+      constructor: ${{parent.jobs.rai_constructor.outputs.rai_insights_dashboard}}
+      insight_1: ${{parent.jobs.rai_error_analysis.outputs.error_analysis}}
+      insight_2: ${{parent.jobs.rai_explanation.outputs.explanation}}
+    outputs:
+      dashboard: ${{parent.outputs.rai_insights_dashboard}}

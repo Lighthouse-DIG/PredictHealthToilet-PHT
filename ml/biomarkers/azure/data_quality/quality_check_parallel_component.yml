@@ -1,0 +1,36 @@
+$schema: https://azuremlschemas.azureedge.net/latest/parallelComponent.schema.json
+type: parallel
+name: data_quality_parallel
+display_name: Data quality - per CSV
+description: Run quality checks for each CSV inside an input folder
+
+inputs:
+  data_folder:
+    type: uri_folder
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+
+mini_batch_size: "1"              # 1 CSV per task
+input_data: ${{inputs.data_folder}}  # split this input into mini-batches
+
+resources:
+  instance_count: 1               # how many nodes / VMs
+  max_concurrency_per_instance: 2 # how many tasks per node
+
+# Allow more time per mini-batch to avoid timeout failures on large CSVs.
+retry_settings:
+  timeout: 1800   # seconds (30 minutes) per mini-batch before AzureML times out the task
+  max_retries: 1  # fail fast if the timeout is hit so it is visible in logs
+
+task:
+  type: run_function
+  code: ../../preprocessing
+  environment: 
+    build:
+      path: ../../../docker-context/without_tensorflow
+  entry_script: quality_check/quality_check_parallel.py
+  program_arguments: >-
+    --input_dir ${{inputs.data_folder}}
+    --skip_rows ${{inputs.skip_rows}}
+    --output_dir ${{outputs.data_quality_report_folder}}

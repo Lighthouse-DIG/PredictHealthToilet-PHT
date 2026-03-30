@@ -1,0 +1,75 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: data_quality_pipeline
+display_name: Data Quality Pipeline
+version: 1
+type: pipeline
+description: Wrapper pipeline that runs the data quality components.
+# --------- PINS DE LA PIPELINE ----------
+inputs:
+  hri_data_folder:
+    type: uri_folder
+  demographic_data_folder:
+    type: uri_folder
+  climate_data_folder:
+    type: uri_folder
+  full_data_df:
+    type: uri_file
+  activate_data_quality:
+    type: boolean
+    default: false
+outputs:
+  data_quality_report_folder:
+    type: uri_folder
+# ------------------------
+jobs:
+  quality_check_hri_data:
+    type: command
+    component: ./quality_check_parallel_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      data_folder: ${{parent.inputs.hri_data_folder}}
+      skip_rows: "-1"  # No row skipping for HRI data as it does not contain metadata
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+
+  quality_check_demographic_data:
+    type: command
+    component: ./quality_check_parallel_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      data_folder: ${{parent.inputs.demographic_data_folder}}
+      skip_rows: "1"  # Skip first row as it contain metadata
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+
+  quality_check_climate_data:
+    type: command
+    component: ./quality_check_parallel_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      data_folder: ${{parent.inputs.climate_data_folder}}
+      skip_rows: "-1"  # No row skipping for cliamte data as it does not contain metadata
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+
+  quality_check_full_data:
+    type: command
+    component: ./quality_check_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      raw_data_path: ${{parent.inputs.full_data_df}}
+      activate_data_quality: ${{parent.inputs.activate_data_quality}}
+
+  gather_all_reports:
+    type: command
+    component: ./gather_data_quality_reports.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      hri_reports_folder: ${{parent.jobs.quality_check_hri_data.outputs.data_quality_report_folder}}
+      demographic_reports_folder: ${{parent.jobs.quality_check_demographic_data.outputs.data_quality_report_folder}}
+      climate_reports_folder: ${{parent.jobs.quality_check_climate_data.outputs.data_quality_report_folder}}
+      full_data_report_folder: ${{parent.jobs.quality_check_full_data.outputs.data_quality_report_folder}}
+    outputs:
+      all_reports_folder: ${{parent.outputs.data_quality_report_folder}}

@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: divide_annual_hri_by_week
+display_name: Divide Annual HRI to Weekly
+version: 1
+type: command
+description: Divide annual HRI by week in a summer-centered distribution period.
+inputs:
+  merged_data_with_county_hri:
+    type: uri_file
+  climate_data:
+    type: uri_file
+outputs:
+  merged_data_with_weekly_county_hri:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.converter.divide_annual_hri_by_week
+  --merged_data_with_county_hri ${{inputs.merged_data_with_county_hri}}
+  --climate_data ${{inputs.climate_data}}
+  --output_file ${{outputs.merged_data_with_weekly_county_hri}}

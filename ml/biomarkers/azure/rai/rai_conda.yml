@@ -1,0 +1,13 @@
+name: rai_xgb_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - xgboost==2.0.3
+      - scikit-learn==1.5.1
+      - numpy>=1.24.4,<2.0
+      - scipy==1.11.4
+      - pandas>=2.0.0
+      - cloudpickle>=2.0.0

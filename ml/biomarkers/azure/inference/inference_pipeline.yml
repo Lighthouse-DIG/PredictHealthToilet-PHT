@@ -1,0 +1,48 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: inference_pipeline
+display_name: Inference Pipeline
+version: 3
+type: pipeline
+description: Wrapper pipeline that runs preprocess + batch inference for USG, Conductivity and Volume.
+inputs:
+  input_inference_folder:
+    type: uri_folder
+  model_usg:
+    type: mlflow_model
+  model_conductivity:
+    type: mlflow_model
+  model_volume:
+    type: mlflow_model
+  target_column_preprocess:
+    type: string
+    default: Gold_USG
+outputs:
+  df_predictions_biomarkers:
+    type: uri_file
+jobs:
+  read_inference_step:
+    type: command
+    component: ./read_inference_files_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      input_inference_folder: ${{parent.inputs.input_inference_folder}}
+
+  preprocess_job:
+    type: pipeline
+    component: ../preprocess/preprocess_pipeline.yml
+    inputs:
+      urine_data_file: ${{parent.jobs.read_inference_step.outputs.output_inference_data_file}}
+      target_column: ${{parent.inputs.target_column_preprocess}}
+
+  predict_all:
+    type: command
+    component: ./predict_3models_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      model_usg: ${{parent.inputs.model_usg}}
+      model_conductivity: ${{parent.inputs.model_conductivity}}
+      model_volume: ${{parent.inputs.model_volume}}
+      data_file: ${{parent.jobs.preprocess_job.outputs.full_data_df}}
+      id_file: ${{parent.jobs.read_inference_step.outputs.output_urine_reference_file}}
+    outputs:
+      predictions_file: ${{parent.outputs.df_predictions_biomarkers}}

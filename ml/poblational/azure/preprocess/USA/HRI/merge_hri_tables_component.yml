@@ -1,0 +1,36 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: merge_hri_tables
+display_name: Merge HRI Tables
+version: 1
+type: command
+description: Merges multiple HRI pivot tables into a single comprehensive table.
+inputs:
+  total_hri_table:
+    type: uri_file
+  age_adjusted_hri_table:
+    type: uri_file
+#  max_temp_heat_days_table:
+#    type: uri_file
+#  heat_waves_table:
+#    type: uri_file
+outputs:
+  merged_hri_table_file:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.HRI.merge_hri_tables
+  --total_hri_table ${{inputs.total_hri_table}}
+  --age_adjusted_hri_table ${{inputs.age_adjusted_hri_table}}
+  --output_file ${{outputs.merged_hri_table_file}}
+
+
+#command: >-
+#  python -m USA.HRI.merge_hri_tables
+#  --total_hri_table ${{inputs.total_hri_table}}
+#  --age_adjusted_hri_table ${{inputs.age_adjusted_hri_table}}
+#  --max_temp_heat_days_table ${{inputs.max_temp_heat_days_table}}
+#  --heat_waves_table ${{inputs.heat_waves_table}}
+#  --output_file ${{outputs.merged_hri_table_file}}

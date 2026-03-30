@@ -1,0 +1,9 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: pip_freeze_rai
+description: Dump pip freeze from the RAI environment used by Responsible AI components.
+compute: azureml:cluster-hpe
+# Update the environment to match the exact one used by the RAI component/job if needed.
+environment: azureml:responsibleai-tabular:latest
+code: .
+command: python -m pip freeze

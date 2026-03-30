@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: predict_3models
+version: 1
+display_name: Predict 3 Models
+type: command
+inputs:
+  model_usg:
+    type: mlflow_model
+  model_conductivity:
+    type: mlflow_model
+  model_volume:
+    type: mlflow_model
+  data_file:
+    type: uri_file
+  id_file:
+    type: uri_file
+outputs:
+  predictions_file:
+    type: uri_file
+environment:
+  build:
+    path: ../../../docker-context/without_tensorflow
+code: ../../inference
+command: >-
+  python predict_3models.py
+  --model_usg ${{inputs.model_usg}}
+  --model_conductivity ${{inputs.model_conductivity}}
+  --model_volume ${{inputs.model_volume}}
+  --data_file ${{inputs.data_file}}
+  --id_file ${{inputs.id_file}}
+  --output_predictions_file ${{outputs.predictions_file}}

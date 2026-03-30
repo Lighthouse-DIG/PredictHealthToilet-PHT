@@ -1,0 +1,2 @@
+CREATE DATABASE pht__integration_tests;
+CREATE DATABASE pht__functional_tests;

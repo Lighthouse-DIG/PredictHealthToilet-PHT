@@ -1,0 +1,34 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: feature_engineering_pipeline
+display_name: Feature Engineering Pipeline
+version: 1
+type: pipeline
+description: Wrapper pipeline that runs the train component.
+inputs:
+  processed_usa_full_data:
+    type: uri_file
+  processed_cat_full_data:
+    type: uri_file
+  start_month:
+    type: integer
+  end_month:
+    type: integer
+outputs:
+  usa_train_data:
+    type: uri_file
+  cat_test_data:
+    type: uri_file
+
+jobs:
+  feature_engineering_step:
+    type: command
+    component: ./feature_engineering_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      processed_usa_full_data: ${{parent.inputs.processed_usa_full_data}}
+      processed_cat_full_data: ${{parent.inputs.processed_cat_full_data}}
+      start_month: ${{parent.inputs.start_month}}
+      end_month: ${{parent.inputs.end_month}}
+    outputs:
+      usa_train_data: ${{parent.outputs.usa_train_data}}
+      cat_test_data: ${{parent.outputs.cat_test_data}} 

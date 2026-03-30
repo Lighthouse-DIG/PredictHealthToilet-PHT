@@ -1,0 +1,30 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: score_pipeline
+display_name: Score Pipeline
+version: 2
+type: pipeline
+description: Wrapper pipeline that runs the score component.
+inputs:
+  train_data:
+    type: uri_file
+  test_data:
+    type: uri_file
+  target_column:
+    type: string
+  model_input_folder:
+    type: mlflow_model
+outputs:
+  scoring_report_folder:
+    type: uri_folder
+jobs:
+  score_step:
+    type: command
+    component: ./score_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      model_input_folder: ${{parent.inputs.model_input_folder}}
+      target_column: ${{parent.inputs.target_column}}
+      train_data: ${{parent.inputs.train_data}}
+      test_data: ${{parent.inputs.test_data}}
+    outputs:
+      score_output: ${{parent.outputs.scoring_report_folder}}

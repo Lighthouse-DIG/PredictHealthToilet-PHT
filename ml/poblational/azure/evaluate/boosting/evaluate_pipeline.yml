@@ -1,0 +1,36 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: evaluate_pipeline
+display_name: Evaluate Pipeline
+version: 1
+type: pipeline
+description: Wrapper pipeline that runs the evaluate component.
+inputs:
+  train_data:
+    type: uri_file
+  target_column:
+    type: string
+  model_input_folder:
+    type: uri_folder
+  model_name:
+    type: string
+  eval_metric:
+    type: string
+  deltas:
+    type: string
+outputs:
+  eval_output:
+    type: uri_folder
+jobs:
+  evaluate_step:
+    type: command
+    component: ./evaluate_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      train_data: ${{parent.inputs.train_data}}
+      target_column: ${{parent.inputs.target_column}}
+      model_input_folder: ${{parent.inputs.model_input_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      eval_metric: ${{parent.inputs.eval_metric}}
+      deltas: ${{parent.inputs.deltas}}
+    outputs:
+      eval_output: ${{parent.outputs.eval_output}}

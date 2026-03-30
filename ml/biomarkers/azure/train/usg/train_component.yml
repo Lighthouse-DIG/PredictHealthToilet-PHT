@@ -1,0 +1,58 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: train_xgb
+display_name: train_xgb
+version: 26
+type: command
+inputs:
+  train_data:
+    type: uri_file
+  target_column:
+    type: string
+  max_evals:
+    type: integer
+    default: 400
+  early_stop_rounds:
+    type: integer
+    default: 1000
+  early_stop_delta:
+    type: number
+    default: 0.0005
+  k_fold:
+    type: integer
+    default: 5
+  random_state:
+    type: integer
+    default: 42
+  model_name:
+    type: string
+  model_version:
+    type: string
+    optional: true
+outputs:
+  model_output_folder:
+    type: mlflow_model
+code: ../../../models
+environment: 
+  build:
+      path: ../../../../docker-context/without_tensorflow
+command: >-
+  python -m usg.train
+  --train_data ${{inputs.train_data}}
+  --target_column ${{inputs.target_column}}
+  --max_evals ${{inputs.max_evals}}
+  --early_stop_rounds ${{inputs.early_stop_rounds}}
+  --early_stop_delta ${{inputs.early_stop_delta}}
+  --k_fold ${{inputs.k_fold}}
+  --random_state ${{inputs.random_state}}
+  --model_name ${{inputs.model_name}}
+  $[[--model_version ${{inputs.model_version}}]]
+  --model_output_folder ${{outputs.model_output_folder}}
+
+# - If GPU cluster available:
+#  distribution:
+#    type: tensorflow
+#    worker_count: 2
+
+# - If distributed execution is needed:
+#  resources:
+#    instance_count: 2

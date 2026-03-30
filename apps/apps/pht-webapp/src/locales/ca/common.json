@@ -1,0 +1,740 @@
+{
+  "regions": {
+    "catalonia": "Catalunya"
+  },
+  "activity": {
+    "NONE": "No he fet activitat física avui",
+    "WALKING_LIGHT": "Passeig curt (menys de 30 minuts)",
+    "WALKING_LONG": "Passeig llarg (més de 30 minuts)",
+    "STRENGTH_TRAINING": "Exercicis de força suaus",
+    "CARDIO_MODERATE": "Exercici moderat (bicicleta, ball, etc.)",
+    "CARDIO_INTENSE": "Exercici intens",
+    "SPORT_TEAM": "Esports d'equip (futbol, bàsquet, etc.)",
+    "ENDURANCE": "Activitats de resistència (exercici prolongat)",
+    "OUTDOOR_WORK": "Treball físic a l'aire lliure (jardineria, hort, etc.)",
+    "SWIMMING": "Natació o exercicis a l'aigua",
+    "HOT_YOGA_SAUNA": "Ioga amb calor, sauna o activitats amb molta calor",
+    "OTHER": "Una altra activitat física"
+  },
+  "common": {
+    "loading": "Carregant...",
+    "save": "Desar",
+    "saveChanges": "Desar canvis",
+    "cancel": "Cancel·lar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "create": "Crear",
+    "update": "Actualitzar",
+    "confirm": "Confirmar",
+    "back": "Enrere",
+    "next": "Següent",
+    "submit": "Enviar",
+    "close": "Tancar",
+    "search": "Cercar",
+    "filter": "Filtrar",
+    "noData": "No hi ha dades disponibles",
+    "error": "S'ha produït un error",
+    "success": "Èxit",
+    "view": "Veure",
+    "details": "Detalls",
+    "yes": "Sí",
+    "no": "No",
+    "selectAll": "Seleccionar tot",
+    "clear": "Netejar",
+    "sending": "Enviant...",
+    "version": "Versió"
+  },
+  "auth": {
+    "login": "Iniciar sessió",
+    "logout": "Tancar sessió",
+    "email": "Correu electrònic",
+    "usernameOrEmail": "Usuari o Correu electrònic",
+    "password": "Contrasenya",
+    "welcomeBack": "Benvingut de nou",
+    "selectRole": "Selecciona el teu rol per continuar",
+    "signingIn": "Iniciant sessió...",
+    "demoCredentials": "Les credencials de demo estan pre-omplertes. Fes clic a Iniciar sessió per continuar.",
+    "errorMissingFields": "Introduïu usuari i contrasenya.",
+    "errorLogin": "Error en iniciar sessió. Torna-ho a provar."
+  },
+  "roles": {
+    "patient": "Pacient",
+    "practitioner": "Cuidador",
+    "admin": "Administrador",
+    "patientView": "Vista Pacient",
+    "practitionerView": "Vista Cuidador",
+    "adminView": "Vista Administrador",
+    "patientDesc": "Veure les teves dades de salut i estat d'hidratació",
+    "practitionerDesc": "Monitoritzar i gestionar els teus pacients",
+    "adminDesc": "Gestionar usuaris i configuració del sistema"
+  },
+  "header": {
+    "appName": "WeShareCare",
+    "tagline": "Predicció de Risc de Deshidratació"
+  },
+  "patient": {
+    "dashboard": {
+      "title": "Panell del Pacient",
+      "greeting": "Hola, {{name}}",
+      "todayStatus": "Estat d'Avui",
+      "tabYourHealth": "La Meva Salut",
+      "tabYourArea": "La Meva Ubicació"
+    },
+    "hydration": {
+      "title": "Estat d'Hidratació",
+      "status": "Estat",
+      "risk": "Probabilitat de Risc",
+      "recommendation": "Recomanació",
+      "lastUpdate": "Última actualització",
+      "optimal": "Òptim",
+      "adequate": "Adequat",
+      "mild": "Deshidratació Lleu",
+      "moderate": "Deshidratació Moderada",
+      "severe": "Deshidratació Severa",
+      "messages": {
+        "optimal": "Els teus nivells d'hidratació són excel·lents. Continua així!",
+        "mild": "Deshidratació lleu detectada. Si us plau, augmenta la ingesta d'aigua.",
+        "moderate": "Risc de deshidratació moderada. Augmenta la ingesta de líquids immediatament.",
+        "severe": "Deshidratació severa detectada. Busca atenció mèdica immediata."
+      }
+    },
+    "hydrationState": {
+      "title": "Estat d'Hidratació",
+      "explanation": "Per què estic en aquest estat?",
+      "recommendation": "Recomanació personalitzada",
+      "disclaimer": "Basat en el teu perfil de salut",
+      "disclaimerFull": "Aquest estat es calcula en base a les teves dades de salut, activitat i condicions mèdiques. Les recomanacions estan personalitzades per a tu.",
+      "stateLabels": {
+        "E0": "Òptim",
+        "E1": "Senyals lleus",
+        "E2": "Atenció",
+        "E3": "Alerta",
+        "E4": "Recuperació"
+      },
+      "legendLabels": {
+        "E0": "Saludable",
+        "E1": "Canvis lleus",
+        "E2": "Requereix atenció",
+        "E3": "Risc alt",
+        "E4": "Recuperació"
+      },
+      "messages": {
+        "E0": [
+          "💧 Tot va bé",
+          "💪🏼 Molt bona feina, continua així!",
+          "✨ La teva hidratació és perfecta"
+        ],
+        "E1": [
+          "🌤️ Petits senyals, bon moment per cuidar-te",
+          "💡 Una mica més d'aigua no vindria malament",
+          "🌱 Para atenció al teu cos"
+        ],
+        "E2": [
+          "⚠️ El teu cos necessita una mica més d'atenció",
+          "🔔 És moment d'hidratar-se",
+          "💦 El teu cos et demana més líquids"
+        ],
+        "E3": [
+          "🚨 És important actuar ara",
+          "⛑️ La teva salut requereix atenció immediata",
+          "🆘 Hidrata't i descansa com més aviat millor"
+        ],
+        "E4": [
+          "🌱 Estàs en fase de recuperació",
+          "🔄 El teu cos s'està equilibrant",
+          "💚 Poc a poc tornant a la normalitat"
+        ]
+      },
+      "noData": "L'estat d'hidratació no està disponible encara.",
+      "defaultExplanations": {
+        "E0": "La teva hidratació és dins d'un rang saludable.",
+        "E1": "Poden existir signes lleus de deshidratació.",
+        "E2": "Alguns indicadors suggereixen que cal prestar atenció a la hidratació.",
+        "E3": "El teu cos mostra signes de deshidratació que cal abordar.",
+        "E4": "Fase de recuperació; segueix les recomanacions d'hidratació."
+      },
+      "defaultRecommendations": {
+        "E0": "Mantén els teus hàbits actuals.",
+        "E1": "Considera augmentar la ingesta de líquids.",
+        "E2": "Prioritza la hidratació i el descans.",
+        "E3": "Rehidrata't i redueix l'activitat; busca atenció si els símptomes persisteixen.",
+        "E4": "Continua amb la rehidratació segons les indicacions."
+      }
+    },
+    "biomarkers": {
+      "title": "Seguiment de Biomarcadors",
+      "selectBiomarker": "Seleccionar biomarcador",
+      "allBiomarkers": "Tots els Biomarcadors",
+      "selected": "seleccionats",
+      "timeRange": "Rang temporal",
+      "week": "Setmana",
+      "month": "Mes",
+      "year": "Any",
+      "currentValue": "Valor Actual",
+      "normalRange": "Rang normal",
+      "normalizedView": "Comparació normalitzada (passa el cursor per veure valors reals)",
+      "chartLow": "Baix",
+      "chartMid": "Mig",
+      "chartHigh": "Alt",
+      "perVoidLabel": "Per micció",
+      "trend": {
+        "up": "Tendència a l'alça",
+        "down": "Tendència a la baixa",
+        "stable": "Estable"
+      },
+      "noBiomarkers": "No hi ha dades de biomarcadors disponibles",
+      "descriptions": {
+        "conductividad": "Mesura la capacitat de l'orina per conduir l'electricitat, reflectint la quantitat de sals i minerals presents. Pot ajudar a valorar el teu nivell d'hidratació.",
+        "volumen": "La quantitat total d'orina produïda. Un volum adequat indica que estàs bevent suficients líquids al llarg del dia.",
+        "usg": "La densitat específica de l'orina mostra com de concentrada està. Valors alts poden suggerir deshidratació, mentre que valors baixos poden indicar bona hidratació.",
+        "flujometria": "Mesura la velocitat del flux d'orina. Ajuda a detectar possibles problemes en les vies urinàries i a valorar la funció vesical.",
+        "hematuria": "Detecta la presència de sang a l'orina. Idealment aquest valor hauria de ser zero. Si apareix sang, és important consultar el teu metge.",
+        "ph": "Indica com d'àcida o alcalina és la teva orina. Un pH equilibrat és senyal de bon funcionament de l'organisme.",
+        "colorimetria": "Avalua el color de l'orina en una escala. Tons més clars solen indicar bona hidratació, mentre que tons més foscs poden suggerir que necessites beure més aigua.",
+        "scoreHidratacion": "Una puntuació global que combina diversos indicadors per donar-te una visió clara del teu nivell general d'hidratació."
+      },
+      "types": {
+        "usg": "USG",
+        "conductividad": "Conductivitat",
+        "volumen": "Volum",
+        "flujometria": "Fluxometria",
+        "hematuria": "Hematúria",
+        "ph": "pH",
+        "colorimetria": "Colorimetria",
+        "scoreHidratacion": "Puntuació d'Hidratació"
+      },
+      "ph": {
+        "acid": "Àcid",
+        "neutral": "Neutre",
+        "basic": "Bàsic"
+      }
+    },
+    "dailyProfile": {
+      "title": "Perfil Diari",
+      "completed": "Veure respostes d'avui",
+      "notCompleted": "No completat avui",
+      "modalTitle": "Control de Salut Diari",
+      "todaysProfile": "Perfil d'Avui",
+      "submittedAt": "Enviat a les",
+      "lockedMessage": "Les respostes d'avui estan bloquejades i no es poden canviar.",
+      "step": "Pas {{current}} de {{total}}",
+      "review": "Revisar",
+      "confirmTitle": "Enviar Perfil Diari?",
+      "confirmDescription": "Un cop enviades, les respostes no es poden canviar per avui. Si us plau revisa les teves respostes abans de confirmar.",
+      "confirmSubmit": "Sí, Enviar",
+      "questions": {
+        "activity": {
+          "title": "Quin és el teu nivell d'activitat avui?",
+          "sedentary": "Sedentari",
+          "sedentaryDesc": "Majoritàriament assegut, moviment mínim",
+          "light": "Activitat Lleugera",
+          "lightDesc": "Caminar lleuger, tasques de la llar",
+          "moderate": "Activitat Moderada",
+          "moderateDesc": "Exercici, esports, treball actiu",
+          "intense": "Activitat Intensa",
+          "intenseDesc": "Exercici intens, treball físic"
+        },
+        "fever": {
+          "title": "Has tingut febre avui?",
+          "helper": "Una temperatura de 37°C o més."
+        },
+        "vomiting": {
+          "title": "Has tingut vòmits o diarrea avui?"
+        },
+        "sweating": {
+          "title": "Has experimentat suor intensa avui?",
+          "helper": "Més del normal o sense esforç físic."
+        },
+        "dizziness": {
+          "title": "Has sentit mareig o atabalament avui?"
+        },
+        "alcohol": {
+          "title": "Has consumit begudes alcohòliques avui?"
+        },
+        "sglt2": {
+          "title": "Has pres medicació per a la diabetis avui?",
+          "helper": "Aquests medicaments utilitzats per a la diabetis poden augmentar la micció."
+        },
+        "caffeine": {
+          "title": "Quanta cafeïna has consumit avui?",
+          "options": {
+            "none": "Cap",
+            "low": "1 o 2 begudes amb cafeïna",
+            "high": "3 o més begudes amb cafeïna"
+          }
+        },
+        "energy": {
+          "title": "Com valoraries el teu nivell d'energia avui?",
+          "helper": "Tria l'opció que millor et descrigui.",
+          "options": {
+            "low": "Baix",
+            "normal": "Normal",
+            "high": "Alt"
+          }
+        }
+      },
+      "summary": {
+        "activity": "Activitat",
+        "fever": "Febre",
+        "vomiting": "Vòmits/Diarrea",
+        "sweating": "Suor intensa",
+        "dizziness": "Mareig",
+        "alcohol": "Alcohol",
+        "sglt2": "Medicació diabetis",
+        "caffeine": "Cafeïna",
+        "energy": "Nivell d'energia"
+      }
+    },
+    "medicalHistory": {
+      "title": "Registre de Seguiment",
+      "updated": "Actualitzat {{date}}",
+      "tapToComplete": "Toca per completar →",
+      "modalTitle": "Registre de Seguiment",
+      "modalDescription": "Respon a les preguntes sobre diabetis, cor i medicació.",
+      "lastSaved": "Últim desat: {{date}}",
+      "questions": {
+        "diabetes": "Tens diabetis?",
+        "sglt2Inhibitor": "Prens actualment medicació SGLT2 o medicaments similars per a la diabetis?",
+        "heartCondition": "Tens problemes cardíacs?",
+        "diuretics": "Prens actualment medicaments diurètics?",
+        "diureticsHelper": "Els diurètics poden augmentar la pèrdua de líquids."
+      },
+      "editMode": "Editar",
+      "viewMode": "Veure",
+      "saveChanges": "Desar Canvis",
+      "saved": "Registre de seguiment desat correctament"
+    },
+    "populationRisk": {
+      "title": "Risc Deshidratació Població CAT",
+      "description": "Basat en la teva ubicació i dades poblacionals"
+    },
+    "populationDehydration": {
+      "title": "Risc de Deshidratació Poblacional",
+      "conditionsTitle": "Condicions a la teva zona",
+      "description": "Basat en la teva ubicació i dades poblacionals",
+      "forecastDescription": "Previsió per a aquesta setmana a la teva zona, segons el temps i la població de la teva àrea.",
+      "populationRisk": "Risc poblacional",
+      "riskLevelHigh": "Alt risc de deshidratació",
+      "riskLevelMedium": "Risc mitjà de deshidratació",
+      "riskLevelLow": "Baix risc de deshidratació",
+      "heatwaveAlert": "Onada de Calor",
+      "heatwaveGuidance": "Es recomana precaució extra durant l'onada de calor",
+      "highTempsAlert": "Es preveuen altes temperatures a la teva zona. Es recomana precaució.",
+      "disclaimer": "Indicador a nivell poblacional",
+      "regionalData": "Dades regionals",
+      "disclaimerFull": "Aquest és un indicador a nivell poblacional basat en dades regionals. No és un diagnòstic personal ni consell mèdic.",
+      "explainability": "Explicabilitat",
+      "explainabilityTitle": "Per què veig aquest risc?",
+      "explainabilityText": "Aquest indicador es calcula a partir del model poblacional CAT, que combina dades meteorològiques regionals, característiques demogràfiques i patrons històrics de deshidratació a la teva zona.",
+      "explainabilityHeatwave": "L'onada de calor activa a la teva regió incrementa significativament el risc poblacional de deshidratació.",
+      "explainabilityFooter": "Indicador a nivell poblacional",
+      "noData": "El risc de deshidratació poblacional no està disponible per a la teva ubicació."
+    },
+    "practitioner": {
+      "label": "El teu cuidador",
+      "labelPlural": "Els teus cuidadors",
+      "notAssigned": "Cuidador no assignat encara",
+      "more": "més",
+      "roles": {
+        "doctor": "Metge",
+        "nurse": "Infermer",
+        "social_worker": "Treballador Social",
+        "family": "Familiar",
+        "other": "Cuidador"
+      }
+    }
+  },
+  "weather": {
+    "title": "Previsió Meteorològica Setmanal",
+    "heatwaveAlert": "Alerta d'Onada de Calor",
+    "heatwaveWarning": "S'esperen altes temperatures. Mantingues-te hidratat i evita l'exposició prolongada a l'exterior."
+  },
+  "locations": {
+    "shelters": {
+      "title": "Refugis Climàtics",
+      "openHours": "Obert: {{hours}}"
+    },
+    "waterPoints": {
+      "title": "Punts d'Aigua Públics"
+    }
+  },
+  "climateShelters": {
+    "title": "Refugis Climàtics",
+    "searchPlaceholder": "Cerca refugis...",
+    "pageLabel": "Pàgina {{current}} / {{total}}",
+    "selectCity": "Seleccionar ciutat",
+    "allCities": "Totes les ciutats",
+    "filter": {
+      "all": "Tots els refugis",
+      "withWater": "Amb aigua"
+    },
+    "showing": "{{count}} refugis trobats",
+    "withWaterCount": "{{count}} amb accés a aigua",
+    "noResults": "No s'han trobat refugis per als filtres seleccionats",
+    "water": "Aigua",
+    "openMap": "Mapa",
+    "source": "Font de dades:",
+    "sourceLink": "Refugis Climàtics de la Generalitat de Catalunya"
+  },
+  "practitioner": {
+    "dashboard": {
+      "title": "Panell del Cuidador",
+      "greeting": "Benvingut, {{name}}",
+      "unreadAlerts": "{{count}} alerta sense llegir",
+      "unreadAlerts_plural": "{{count}} alertes sense llegir"
+    },
+    "alerts": {
+      "title": "Alertes",
+      "markRead": "Marcar com a llegida",
+      "markAllRead": "Marcar totes com a llegides",
+      "noAlerts": "No hi ha alertes en aquest moment",
+      "biomarkerAlerts": "Alertes de Biomarcadors",
+      "populationAlerts": "Alertes Poblacionals",
+      "formAlerts": "Alertes de Formularis",
+      "messages": {
+        "biomarkerOutOfRange": "{{count}} biomarcador fora de rang: {{list}}.",
+        "biomarkerOutOfRange_plural": "{{count}} biomarcadors fora de rang: {{list}}.",
+        "heatwave": "Alerta d'onada de calor activa a la teva regió. Assegura una hidratació adequada.",
+        "dailyFormNotCompleted": "Formulari de perfil diari no completat avui."
+      }
+    },
+    "patients": {
+      "title": "Pacients Assignats",
+      "viewDetails": "Detalls",
+      "noPatients": "No hi ha pacients assignats",
+      "profilePending": "Perfil pendent",
+      "historyPending": "Historial pendent",
+      "patientDetail": "Detall del Pacient",
+      "overview": "Resum",
+      "alertConfig": "Configuració d'Alertes"
+    },
+    "patientDetail": {
+      "backToDashboard": "Tornar al Panell del Cuidador",
+      "requiredActions": "Accions Requerides",
+      "historyComplete": "Completat",
+      "historyPending": "Pendent"
+    },
+    "alertConfig": {
+      "title": "Configuració d'Alertes del Pacient",
+      "description": "Configura quan rebre alertes per aquest pacient",
+      "hydrationAlerts": "Alertes d'Hidratació",
+      "hydrationDesc": "Rebre alertes quan canviï l'estat d'hidratació",
+      "biomarkerAlerts": "Alertes de Biomarcadors",
+      "biomarkerDesc": "Rebre alertes per lectures anormals de biomarcadors",
+      "populationAlerts": "Alertes Poblacionals (onada de calor / risc CAT)",
+      "populationDesc": "Rebre alertes sobre onades de calor i risc poblacional",
+      "dailyFormAlerts": "Alertes de Formularis Diaris no Completats",
+      "dailyFormDesc": "Alertar quan no es completi el formulari diari",
+      "riskThreshold": "Llindar de Risc",
+      "saveConfig": "Desar Configuració",
+      "configureAlerts": "Configurar alertes",
+      "alertsCount": "Alertes ({{count}})"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Panell d'Administració",
+      "stats": {
+        "totalPatients": "Total de Pacients",
+        "totalPractitioners": "Total de Cuidadors",
+        "activeAssignments": "Assignacions Actives",
+        "biomarkers": "Biomarcadors"
+      }
+    },
+    "users": {
+      "title": "Gestió d'Usuaris",
+      "patients": "Pacients",
+      "practitioners": "Cuidadors",
+      "addPatient": "Afegir Pacient",
+      "addPractitioner": "Afegir Cuidador",
+      "createPatient": "Crear Pacient",
+      "createPractitioner": "Crear Cuidador",
+      "editPatient": "Editar Pacient",
+      "editPractitioner": "Editar Cuidador",
+      "patientDetails": "Detalls del Pacient",
+      "patientProfileDescription": "Veure i editar el perfil i la informació del compte del pacient.",
+      "practitionerDetails": "Detalls del Cuidador",
+      "name": "Nom",
+      "namePlaceholder": "Introdueix el nom complet",
+      "email": "Correu electrònic",
+      "emailPlaceholder": "Introdueix el correu electrònic",
+      "type": "Tipus",
+      "noPatients": "No hi ha pacients registrats",
+      "noPractitioners": "No hi ha cuidadors registrats",
+      "notActivated": "No activat",
+      "filterByType": "Filtrar per tipus",
+      "allTypes": "Tots els tipus",
+      "basicInfo": "Informació Bàsica",
+      "location": "Ubicació",
+      "city": "Ciutat",
+      "state": "Província / Comunitat",
+      "selectCity": "Seleccionar ciutat",
+      "status": "Estat",
+      "consentGiven": "Consentiment Donat",
+      "consentDesc": "El pacient ha acceptat els termes de processament de dades",
+      "profileCompleted": "Perfil Diari Completat",
+      "profileDesc": "El pacient ha completat el formulari de perfil diari",
+      "historyCompleted": "Registre de Seguiment Completat",
+      "historyDesc": "El pacient ha completat el formulari de registre de seguiment",
+      "metadata": "Informació del Compte",
+      "userId": "ID d'Usuari",
+      "createdAt": "Creat",
+      "assignedPractitioners": "Cuidadors Assignats",
+      "assignedPatients": "Pacients Assignats",
+      "assignedPatientsList": "Pacients Assignats",
+      "patientsAssigned": "pacients assignats",
+      "professionalInfo": "Informació Professional",
+      "consent": "Consentiment",
+      "confirmDelete": "Confirmar Eliminació",
+      "confirmDeletePatientDesc": "Aquesta acció no es pot desfer. Això eliminarà permanentment el perfil del pacient i totes les dades associades.",
+      "confirmDeletePractitionerDesc": "Aquesta acció no es pot desfer. Això eliminarà permanentment el perfil del cuidador i totes les assignacions.",
+      "userCreated": "Usuari Creat",
+      "userCreatedDesc": "El nou usuari s'ha creat correctament",
+      "practitionerTypeSection": "Tipus de Cuidador",
+      "practitionerTypology": "Tipus de Professional",
+      "selectPractitionerTypology": "Seleccionar tipus de professional",
+      "practitionerTypes": {
+        "social_assistant": "Assistent Social",
+        "doctor": "Metge",
+        "nurse": "Infermer",
+        "family_member": "Familiar"
+      },
+      "typeSocialAssistant": "Assistent Social",
+      "typeDoctor": "Metge",
+      "typeNurse": "Infermer",
+      "typeFamilyMember": "Familiar",
+      "sendWelcomeEmail": "Enviar email de benvinguda",
+      "sendWelcomeEmailHint": "Envia les credencials d'accés i la guia d'inici a l'usuari",
+      "resendAccessEmail": "Reenviar email d'accés",
+      "welcomeEmailSent": "Email enviat",
+      "welcomeEmailSentDesc": "S'ha enviat l'email de benvinguda a {{email}}",
+      "welcomeEmailFailed": "Error en enviar",
+      "welcomeEmailFailedDesc": "No s'ha pogut enviar l'email. Si us plau, torneu-ho a provar.",
+      "newUser": "Nou Usuari",
+      "userIdPlaceholder": "Introdueix l'ID d'usuari",
+      "userIdHint": "Identificador únic de l'usuari al sistema",
+      "externalIdPlaceholder": "Insereix aquí l'external ID del pacient",
+      "externalIdHint": "Aquest identificador és únic i no es pot modificar després de la creació",
+      "consentReadOnlyDesc": "El consentiment es gestiona quan l'usuari accedeix per primera vegada",
+      "practitionerProfileDescription": "Veure i editar el perfil i la informació del compte del cuidador."
+    },
+    "assignments": {
+      "title": "Assignacions",
+      "newAssignment": "Nova Assignació",
+      "selectPatient": "Seleccionar pacient",
+      "selectPractitioner": "Seleccionar cuidador",
+      "assign": "Assignar",
+      "currentAssignments": "Assignacions Actuals",
+      "toggleAssignmentMode": "Canviar mode d'assignació",
+      "groupByPatient": "Agrupar per pacient",
+      "groupByPractitioner": "Agrupar per practicant",
+      "viewByPatient": "Veure per pacient",
+      "viewByPractitioner": "Veure per practicant",
+      "noAssignments": "Encara no hi ha assignacions",
+      "assignedTo": "Assignat a",
+      "created": "Assignació creada",
+      "deleted": "Assignació eliminada",
+      "alreadyExists": "Aquesta assignació ja existeix",
+      "patientNoConsent": "No es poden assignar pacients sense consentiment",
+      "confirmDelete": "Confirmar Eliminació",
+      "confirmDeleteDesc": "Això eliminarà l'assignació entre el pacient i el cuidador. Aquesta acció no es pot desfer."
+    },
+    "biomarkers": {
+      "title": "Biomarcadors",
+      "readOnly": "Només lectura",
+      "name": "Nom",
+      "unit": "Unitat",
+      "normalRange": "Rang Normal",
+      "expectedRange": "Límits de Detecció"
+    },
+    "impersonation": {
+      "impersonate": "Veure com aquest usuari",
+      "viewing": "Estàs veient com {{name}}",
+      "stop": "Sortir de la suplantació",
+      "patientNoConsent": "Aquest pacient encara no ha acceptat el consentiment"
+    },
+    "audit": {
+      "title": "Auditoria",
+      "filterByType": "Filtrar per tipus d'event",
+      "allTypes": "Tots els tipus",
+      "noEvents": "No s'han trobat events",
+      "search": "Incloure…",
+      "selectedTypes": "{{count}} tipus seleccionat(s)",
+      "export": "Exportar CSV",
+      "exportJson": "Exportar JSON",
+      "refresh": "Actualitzar",
+      "last12Months": "Es mostren les dades dels últims 12 mesos disponibles, limitat a 100.000 registres.",
+      "dateFrom": "Des de",
+      "dateTo": "Fins a",
+      "actorId": "Actor ID",
+      "allActors": "Tots els actors",
+      "selectedActors": "{{count}} actor(s) seleccionat(s)",
+      "correlationId": "Correlation ID",
+      "correlationIdPlaceholder": "Filtrar per correlation ID…",
+      "keyFilter": "Filtrar per claus",
+      "keyFilterPlaceholder": "Escriu una clau a incloure…",
+      "excludeKeyFilter": "Excloure per claus",
+      "excludeKeyFilterPlaceholder": "Escriu una clau a excloure i prem Enter…",
+      "filteredCount": "{{filtered}} de {{total}} registres",
+      "exclude": "Excloure…",
+      "rowsPerPage": "Files per pàgina",
+      "pageOf": "Pàgina {{current}} de {{total}}",
+      "columns": {
+        "occurredOn": "Ocorregut el",
+        "type": "Tipus",
+        "attributes": "Atributs",
+        "meta": "Meta"
+      }
+    },
+    "forms": {
+      "title": "Formularis",
+      "dailyFormFields": "Camps del Formulari Diari",
+      "historyFormFields": "Camps del Registre de Seguiment",
+      "addField": "Afegir Camp",
+      "fieldName": "Nom del camp",
+      "fieldAdded": "Camp afegit",
+      "fieldRemoved": "Camp eliminat"
+    },
+    "config": {
+      "title": "Configuració",
+      "practitionerTypes": "Tipus de Cuidador",
+      "biomarkerTypes": "Tipus de Biomarcador"
+    }
+  },
+  "status": {
+    "optimal": "Òptim",
+    "normal": "Normal",
+    "warning": "Advertència",
+    "critical": "Crític",
+    "unknown": "Desconegut"
+  },
+  "notFound": {
+    "title": "Ups! Pàgina no trobada",
+    "returnHome": "Tornar a l'inici"
+  },
+  "validation": {
+    "required": "Aquest camp és obligatori",
+    "invalidEmail": "Adreça de correu invàlida",
+    "minLength": "Ha de tenir almenys {{min}} caràcters",
+    "maxLength": "Ha de tenir com a màxim {{max}} caràcters",
+    "selectOption": "Si us plau selecciona una opció"
+  },
+  "time": {
+    "today": "Avui",
+    "yesterday": "Ahir",
+    "daysAgo": "Fa {{count}} dia",
+    "daysAgo_plural": "Fa {{count}} dies"
+  },
+  "consent": {
+    "title": "Consentiment de Privacitat Requerit",
+    "description": "Abans d'accedir al teu panell de salut, si us plau revisa i accepta els nostres termes de processament de dades.",
+    "dataUsage": "Les teves dades de salut s'utilitzaran per:",
+    "point1": "Monitoritzar els teus nivells d'hidratació i signes vitals",
+    "point2": "Proporcionar recomanacions de salut personalitzades",
+    "point3": "Alertar als teus cuidadors si es detecten patrons preocupants",
+    "accept": "Accepto"
+  },
+  "practitionerConsent": {
+    "title": "Consentiment",
+    "instruction": "Llegeix el document complet per poder acceptar.",
+    "accept": "Acceptar",
+    "decline": "No accepto",
+    "scrollHint": "↓ Desplaça't cap avall per llegir el document complet",
+    "accessDenied": "Accés denegat fins que s'accepti el consentiment.",
+    "docTitle": "Acord de Consentiment Informat per a Professionals Sanitaris",
+    "docIntro": "Aquest document constitueix l'acord de consentiment informat entre el professional sanitari (d'ara endavant, 'el Professional') i la plataforma WeShareCare (d'ara endavant, 'la Plataforma'). En acceptar aquest acord, el Professional reconeix i accepta els termes i condicions descrits a continuació.",
+    "section1Title": "1. Objecte del Tractament de Dades",
+    "section1Body": "La Plataforma recopila, processa i emmagatzema dades de salut de pacients amb la finalitat de proporcionar serveis de monitorització d'hidratació, alertes de salut i recomanacions personalitzades. Com a professional sanitari autoritzat, vostè tindrà accés a les dades dels pacients que li siguin assignats.",
+    "section2Title": "2. Responsabilitats del Professional",
+    "section2Body": "El Professional es compromet a: (a) utilitzar les dades dels pacients exclusivament per a fins clínics i de seguiment de salut; (b) mantenir la confidencialitat de tota la informació accedida a través de la Plataforma; (c) no compartir credencials d'accés amb tercers; (d) informar immediatament de qualsevol bretxa de seguretat detectada.",
+    "section3Title": "3. Protecció de Dades Personals",
+    "section3Body": "De conformitat amb el Reglament General de Protecció de Dades (RGPD), la Plataforma garanteix que totes les dades personals i de salut es processen de manera lícita, lleial i transparent. Les dades s'emmagatzemen xifrades i s'apliquen mesures de seguretat tècniques i organitzatives apropiades.",
+    "section4Title": "4. Drets dels Pacients",
+    "section4Body": "El Professional reconeix que els pacients tenen dret a: accedir a les seves dades personals, sol·licitar-ne la rectificació o supressió, oposar-se al tractament, i sol·licitar la portabilitat de les seves dades. El Professional col·laborarà amb la Plataforma per garantir l'exercici efectiu d'aquests drets.",
+    "section5Title": "5. Durada i Revocació",
+    "section5Body": "Aquest consentiment és vàlid des de la data d'acceptació i roman vigent mentre el Professional mantingui una relació activa amb la Plataforma. El Professional pot revocar aquest consentiment en qualsevol moment, cosa que resultarà en la suspensió immediata de l'accés a les dades de pacients.",
+    "section6Title": "6. Transferències Internacionals",
+    "section6Body": "Les dades processades per la Plataforma s'emmagatzemen en servidors ubicats dins l'Espai Econòmic Europeu (EEE). En cas que sigui necessària una transferència internacional de dades, s'aplicaran les salvaguardes adequades conforme a la normativa vigent.",
+    "section7Title": "7. Contacte i Delegat de Protecció de Dades",
+    "section7Body": "Per a qualsevol consulta relacionada amb la protecció de dades o l'exercici de drets, el Professional pot contactar amb el Delegat de Protecció de Dades de la Plataforma a través del correu electrònic dpo@wesharecare.com o mitjançant el formulari de contacte disponible a la Plataforma.",
+    "docFooter": "Document placeholder — Aquest text serà substituït pel document legal definitiu abans de la posada en producció."
+  },
+  "patientConsent": {
+    "title": "Consentiment",
+    "instruction": "Llegeix el document complet per poder acceptar.",
+    "accept": "Acceptar",
+    "decline": "No accepto",
+    "scrollHint": "↓ Desplaça't cap avall per llegir el document complet",
+    "docTitle": "INFORMACIÓ I CONSENTIMENT PER AL TRACTAMENT DE DADES PERSONALS – WSC (WeShareCare)",
+    "docIntro": "El present text informa sobre el tractament de dades personals realitzat a través de la plataforma WSC (WeShareCare) per part de les entitats (hospitals, residències o organitzacions sanitàries o sociosanitàries) i els seus professionals autoritzats que utilitzin la plataforma dins de la seva activitat professional.",
+    "section1Title": "1. Finalitat del tractament",
+    "section1Body": "Les dades personals seran tractades amb les següents finalitats:\n• Gestió i coordinació de la informació sociosanitària dins de la plataforma.\n• Accés, consulta, actualització i edició de la informació per part de professionals autoritzats vinculats a les entitats usuàries.\n• Seguiment i continuïtat de cures.\n• Gestió tècnica i administrativa necessària per al funcionament del servei.\n\nEn cap cas les dades seran utilitzades amb finalitats comercials.",
+    "section2Title": "2. Categories de dades tractades",
+    "section2Body": "Es podran tractar les següents categories de dades:\n• Dades identificatives (nom, cognoms, data de naixement).\n• Dades de contacte (telèfon, correu electrònic, adreça).\n• Dades relatives a la salut i situació sociosanitària que s'emplenin dins de la Plataforma web (diagnòstics, tractaments, medicació, informes, evolució).\n• Informació introduïda directament per la persona usuària o per professionals autoritzats, únicament dins de la Plataforma web.\n• Dades generades durant l'ús de la Plataforma web.\n\nNomés es tractaran les dades necessàries per a les finalitats indicades.",
+    "section3Title": "3. Accés a la informació",
+    "section3Body": "La persona usuària autoritza expressament que les seves dades puguin ser consultades, modificades i actualitzades per professionals sanitaris o sociosanitaris autoritzats pertanyents a les entitats que utilitzin la plataforma, exclusivament dins de l'àmbit de les seves funcions i sota deure de confidencialitat.\n\nEn cap cas s'extraurà/editarà informació d'entitats o bases de dades externes (p. ex. dades privades de CatSalut).",
+    "section4Title": "4. Destinataris",
+    "section4Body": "Les dades no seran cedides a tercers llevat d'obligació legal.\n\nPodran tenir accés a les dades els proveïdors tecnològics que actuïn com a encarregats del tractament, conformement a contractes formalitzats d'acord amb l'article 28 del Reglament (UE) 2016/679 (RGPD).\n\nNo es realitzaran transferències internacionals de dades llevat que es garanteixi el compliment de la normativa aplicable.",
+    "section5Title": "5. Drets de la persona usuària",
+    "section5Body": "La persona usuària podrà exercir en qualsevol moment els seus drets d'accés, rectificació, supressió, limitació del tractament, oposició i portabilitat, així com retirar el consentiment atorgat.\n\nAixí mateix, té dret a presentar reclamació davant l'Agència Espanyola de Protecció de Dades (www.aepd.es).",
+    "declarationTitle": "Declaració de consentiment",
+    "declarationBody": "En pulsar la casella corresponent, declaro que he llegit i comprés la informació anterior i que atorgue el meu consentiment lliure, específic, informat i inequívoc per al tractament de les meves dades personals, incloses les dades relatives a la salut, en els termes descrits."
+  },
+  "footer": {
+    "fundingNotice": "Projecte finançat per la Unió Europea - Next Generation EU"
+  },
+  "settings": {
+    "title": "Perfil personal",
+    "patientProfile": "Perfil del Pacient",
+    "practitionerProfile": "Perfil del Cuidador",
+    "patientProfileDescription": "Actualitza la teva informació personal i dades d'adreça",
+    "practitionerProfileDescription": "Actualitza la teva informació personal i professional",
+    "personalDetails": "Dades Personals",
+    "professionalDetails": "Dades Professionals",
+    "address": "Adreça",
+    "givenName": "Nom",
+    "givenNamePlaceholder": "Introdueix el teu nom",
+    "familyName": "Cognoms",
+    "familyNamePlaceholder": "Introdueix els teus cognoms",
+    "birthDate": "Data de Naixement",
+    "gender": "Gènere",
+    "selectGender": "Selecciona gènere",
+    "genderMale": "Masculí",
+    "genderFemale": "Femení",
+    "genderOther": "Altre",
+    "genderUnknown": "Prefereixo no dir-ho",
+    "practitionerTypology": "Tipus de Professional",
+    "selectPractitionerTypology": "Selecciona el tipus de professional",
+    "practitionerTypes": {
+      "social_assistant": "Assistent Social",
+      "doctor": "Metge",
+      "nurse": "Infermer",
+      "family_member": "Familiar"
+    },
+    "addressUse": "Tipus d'Adreça",
+    "selectAddressUse": "Selecciona tipus d'adreça",
+    "addressHome": "Domicili",
+    "addressWork": "Feina",
+    "addressTemporary": "Temporal",
+    "country": "País",
+    "countryPlaceholder": "ex., ES, UK",
+    "selectCountry": "Selecciona un país",
+    "state": "Província / Comunitat",
+    "statePlaceholder": "Introdueix la província",
+    "city": "Ciutat",
+    "cityPlaceholder": "Introdueix la ciutat",
+    "postalCode": "Codi Postal",
+    "postalCodePlaceholder": "Introdueix el codi postal",
+    "saved": "Perfil Desat",
+    "profileSavedSuccess": "El teu perfil s'ha desat correctament",
+    "email": "Correu electrònic",
+    "emailPlaceholder": "Introdueix el teu correu electrònic",
+    "errors": {
+      "required": "Aquest camp és obligatori",
+      "countryLength": "El codi de país ha de tenir entre 2-10 caràcters",
+      "invalidEmail": "Si us plau introdueix un correu electrònic vàlid",
+      "validationFailed": "Error de Validació",
+      "pleaseFixErrors": "Si us plau corregeix els errors abans de desar"
+    }
+  }
+}

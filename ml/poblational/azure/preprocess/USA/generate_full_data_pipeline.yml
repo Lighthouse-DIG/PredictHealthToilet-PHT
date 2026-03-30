@@ -1,0 +1,205 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: preprocess_pipeline
+display_name: Preprocess USA Pipeline
+version: 1
+type: pipeline
+description: Wrapper pipeline that runs the preprocess of USA components.
+# --------- PINS DE LA PIPELINE ----------
+inputs:
+  hri_data_folder:
+    type: uri_folder
+  demographic_data_folder:
+    type: uri_folder
+  climate_data_folder:
+    type: uri_folder
+outputs:
+  full_data_df:
+    type: uri_file
+# ------------------------
+jobs:
+  # ----------------------- HRI STEPS --------------------------
+  total_hri_to_pivot_table_step:
+    type: command
+    component: ./HRI/convert_hri_to_pivot_table_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      input_data_folder: ${{parent.inputs.hri_data_folder}}
+      parameter_to_analyze: "total_hri"
+      metric_columns: "\"Age Group\" Sex"
+
+#  age_adjusted_hri_to_pivot_table_step:
+#    type: command
+#    component: ./HRI/convert_hri_to_pivot_table_component.yml
+#    compute: azureml:cluster-hpe
+#    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+#    inputs:
+#      input_data_folder: ${{parent.inputs.hri_data_folder}}
+#      parameter_to_analyze: "age_adjusted_hri"
+#      metric_columns: "Sex"
+
+#  max_temp_heat_days_to_pivot_table_step:
+#    type: command
+#    component: ./HRI/convert_hri_to_pivot_table_component.yml
+#    compute: azureml:cluster-hpe
+#    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+#    inputs:
+#      input_data_folder: ${{parent.inputs.hri_data_folder}}
+#      parameter_to_analyze: "max_temp_heat_days"
+#      metric_columns: "\"Relative Threshold\""
+#  
+#  heat_waves_to_pivot_table_step:
+#    type: command
+#    component: ./HRI/convert_hri_to_pivot_table_component.yml
+#    compute: azureml:cluster-hpe
+#    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+#    inputs:
+#      input_data_folder: ${{parent.inputs.hri_data_folder}}
+#      parameter_to_analyze: "heat_waves"
+#      metric_columns: "\"Minimum Duration Days\" \"Relative Threshold\""
+#
+#  merge_hri_tables_step:
+#    type: command
+#    component: ./HRI/merge_hri_tables_component.yml
+#    compute: azureml:cluster-hpe
+#    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+#    inputs:
+#      total_hri_table: ${{parent.jobs.total_hri_to_pivot_table_step.outputs.output_pivot_table_file}}
+#      age_adjusted_hri_table: ${{parent.jobs.age_adjusted_hri_to_pivot_table_step.outputs.output_pivot_table_file}}
+#      heat_waves_table: ${{parent.jobs.heat_waves_to_pivot_table_step.outputs.output_pivot_table_file}}
+#      max_temp_heat_days_table: ${{parent.jobs.max_temp_heat_days_to_pivot_table_step.outputs.output_pivot_table_file}}
+
+  # ----------------------- DEMOGRAPHIC STEPS --------------------------
+
+  format_demographic_census_data_step:
+    type: command
+    component: ./demographic/format_table_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      input_data_folder: ${{parent.inputs.demographic_data_folder}}
+      parameter_to_analyze: "census"
+      perform_prefilter: true
+
+  format_demographic_economical_data_step:
+    type: command
+    component: ./demographic/format_table_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      input_data_folder: ${{parent.inputs.demographic_data_folder}}
+      parameter_to_analyze: "economical"
+      perform_prefilter: true
+
+  group_economical_columns_step:
+    type: command
+    component: ./demographic/group_economical_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      economical_data_file: ${{parent.jobs.format_demographic_economical_data_step.outputs.output_filtered_table_file}}
+  
+  #format_demographic_private_insurance_data_step:
+  #  type: command
+  #  component: ./demographic/format_table_component.yml
+  #  compute: azureml:cluster-hpe
+  #  # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+  #  inputs:
+  #    input_data_folder: ${{parent.inputs.demographic_data_folder}}
+  #    parameter_to_analyze: "private_insurance"
+  #    perform_prefilter: true
+#
+  #format_demographic_public_insurance_data_step:
+  #  type: command
+  #  component: ./demographic/format_table_component.yml
+  #  compute: azureml:cluster-hpe
+  #  # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+  #  inputs:
+  #    input_data_folder: ${{parent.inputs.demographic_data_folder}}
+  #    parameter_to_analyze: "public_insurance"
+  #    perform_prefilter: true
+  
+  merge_all_demographic_data_step:
+    type: command
+    component: ./demographic/merge_demographic_tables_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      census_data_file: ${{parent.jobs.format_demographic_census_data_step.outputs.output_filtered_table_file}}
+      economical_data_file: ${{parent.jobs.group_economical_columns_step.outputs.output_grouped_economical_file}}
+      #private_insurance_data_file: ${{parent.jobs.format_demographic_private_insurance_data_step.outputs.output_filtered_table_file}}
+      #public_insurance_data_file: ${{parent.jobs.format_demographic_public_insurance_data_step.outputs.output_filtered_table_file}}
+
+
+  # ----------------------- CLIMATE STEPS --------------------------
+
+  # gather_climate_api_data_step:
+  #   type: command
+  #   component: ./climate/climate_data_api_component.yml
+  #   compute: azureml:cluster-hpe
+  #   # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+  #   inputs:
+  #     input_climate_data_folder: ${{parent.inputs.climate_data_folder}}
+  #     parameter_to_analyze: "coordinates"
+  #     start_year: 2018
+  #     end_year: 2025
+
+  filter_climate_data_step:
+    type: command
+    component: ./climate/transform_climate_data_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      input_climate_data_folder: ${{parent.inputs.climate_data_folder}}
+      parameter_to_analyze: "metrics"
+      perform_prefilter: true
+  
+  # ----------------------- HRI CONVERSION TO WEEKLY STEP --------------------------
+  merge_hri_and_demographic_data_step:
+    type: command
+    component: ./merge_all_data_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      left_data_file: ${{parent.jobs.total_hri_to_pivot_table_step.outputs.output_pivot_table_file}}
+      right_data_file: ${{parent.jobs.merge_all_demographic_data_step.outputs.merged_demographic_table_file}}
+  
+  map_county_census_with_annual_hri_step:
+    type: command
+    component: ./converter/map_county_census_with_annual_hri.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      merged_hri_and_census_df: ${{parent.jobs.merge_hri_and_demographic_data_step.outputs.full_data_df}}
+
+  divide_annual_hri_by_week_step:
+    type: command
+    component: ./converter/divide_annual_hri_by_week.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      merged_data_with_county_hri: ${{parent.jobs.map_county_census_with_annual_hri_step.outputs.merged_data_with_county_hri}}
+      climate_data: ${{parent.jobs.filter_climate_data_step.outputs.output_file}}
+
+# --------------------------- FINAL MERGE STEP ------------------------------
+
+  merge_weekly_hri_and_demographic_with_climate_data_step:
+    type: command
+    component: ./merge_all_data_component.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      left_data_file: ${{parent.jobs.divide_annual_hri_by_week_step.outputs.merged_data_with_weekly_county_hri}}
+      right_data_file: ${{parent.jobs.filter_climate_data_step.outputs.output_file}}
+
+  filter_final_data:
+    type: command
+    component: ./filter_table.yml
+    compute: azureml:cluster-hpe
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS (<NOMBRE_PIN>: <DATO>)
+    inputs:
+      data_file: ${{parent.jobs.merge_weekly_hri_and_demographic_with_climate_data_step.outputs.full_data_df}}
+      region: "USA"
+    # FLECHAS DE RELACIÓN ENTRE PINES / DATOS
+    outputs:
+      output_file: ${{parent.outputs.full_data_df}}

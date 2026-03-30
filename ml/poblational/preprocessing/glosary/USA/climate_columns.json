@@ -1,0 +1,11 @@
+{
+    "metrics": {
+        "is_heat_wave": "bool",
+        "max_tem_heat_day_rel_thr_90t_per": "int",
+        "max_tem_heat_day_rel_thr_95t_per": "int",
+        "tmax": "float",
+        "tmean": "float",
+        "tmin": "float",
+        "rh": "float"  
+    }
+}

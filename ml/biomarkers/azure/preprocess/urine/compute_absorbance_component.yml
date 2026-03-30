@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: compute_absorbance_data
+display_name: Compute Absorbance Data
+version: 5
+type: command
+description: Computes absorbance data.
+inputs:
+  calibrated_urine_file:
+    type: uri_file
+  water_data_file:
+    type: uri_file
+outputs:
+  absorbance_urine_output_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m urine.absorbance
+  --input_calibrated_urine_file ${{inputs.calibrated_urine_file}}
+  --input_water_data_file ${{inputs.water_data_file}}
+  --output_absorbence_path ${{outputs.absorbance_urine_output_file}}

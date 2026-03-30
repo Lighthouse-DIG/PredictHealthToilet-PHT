@@ -1,0 +1,53 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: inference_pipeline
+display_name: Inference Pipeline
+version: 2
+type: pipeline
+description: Wrapper pipeline that runs preprocess + batch inference for HRI's.
+inputs:
+  # azure_client_id:
+  #   type: string
+  #   optional: true
+  # azure_tenant_id:
+  #   type: string
+  #   optional: true
+  # azure_client_secret:
+  #   type: string
+  #   optional: true
+  inference_data:
+    type: uri_file
+  model_folder:
+    type: custom_model
+  model_name:
+    type: string
+  cat_geographic_data_folder: 
+    type: uri_folder
+outputs:
+  predictions_data_folder:
+    type: uri_folder
+  predictions_file:
+    type: uri_file
+jobs:
+  predict_job:
+    type: command
+    component: ./predict_model_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      inference_data: ${{parent.inputs.inference_data}}
+      model_folder: ${{parent.inputs.model_folder}}
+      model_name: ${{parent.inputs.model_name}}
+      input_geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+      parameter_to_analyze: "cat_region_codes"
+    outputs:
+      predictions_file: ${{parent.outputs.predictions_file}}
+
+  gather_inference_data_step:
+    type: command
+    component: ./gather_predictions_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      predictions_file: ${{parent.jobs.predict_job.outputs.predictions_file}}
+    outputs:
+      predictions_data_folder: ${{parent.outputs.predictions_data_folder}}

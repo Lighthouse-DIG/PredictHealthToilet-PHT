@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS biomarker_hydration_score_explanations CASCADE;
+DROP INDEX IF EXISTS idx_biomarkers_patientid_createdat_year;
+DROP INDEX IF EXISTS idx_biomarkers_patientid_createdat_quarter;
+DROP INDEX IF EXISTS idx_biomarkers_patientid_createdat_month;
+DROP INDEX IF EXISTS idx_biomarkers_patientid_createdat_week;
+DROP INDEX IF EXISTS idx_biomarkers_createdat_year;
+DROP INDEX IF EXISTS idx_biomarkers_createdat_quarter;
+DROP INDEX IF EXISTS idx_biomarkers_createdat_month;
+DROP INDEX IF EXISTS idx_biomarkers_createdat_week;
+DROP TABLE IF EXISTS biomarkers CASCADE;

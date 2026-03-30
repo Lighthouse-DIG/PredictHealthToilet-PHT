@@ -1,0 +1,121 @@
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11.1"]
+build-backend = "uv_build"
+
+[tool.uv]
+exclude-newer = "1 week"
+
+[tool.uv.build-backend]
+module-name = "pht_migrate"
+module-root = ""
+
+[project]
+name = "pht-migrate"
+version = "0.0.0"
+description = "The PHT (Predict Health Toilet) migrate app"
+dependencies = [
+  "alembic>=1.18.4",
+  "psycopg2>=2.9.11",
+  "sqlalchemy>=2.0.48",
+]
+readme = "README.md"
+requires-python = ">=3.14"
+classifiers = ["Private :: Do Not Upload"]
+
+[dependency-groups]
+dev = [
+  "bandit>=1.9.4", # security-analysis:vulnerabilities
+  "pip-licenses>=5.5.1", # security-analysis:licenses
+  "ruff>=0.15.7", # code-formatter, static-analysis:linter
+  "ty>=0.0.24", # static-analysis:types
+]
+
+[tool.alembic]
+script_location = "%(here)s/pht_migrate"
+sqlalchemy.url = "[See %(here)s/pht_migrate/env.py]"
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = []
+
+[tool.pip-licenses]
+allow-only = "Apache;BSD;GNU;LPGL;MIT;PSF;Python"
+ignore-packages = [
+  "pht-migrate",
+]
+partial-match = true
+
+[tool.pytest.ini_options]
+cache_dir = ".venv/var/pytest"
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+cache-dir = ".venv/var/ruff"
+indent-width = 2
+line-length = 160
+extend-include = ["*.ipynb"]
+target-version = "py314"
+respect-gitignore = true
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = []
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 160
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.src]
+exclude = [
+    "tests/fixtures/**",
+    ".venv",
+]
+
+[tool.run-script]
+install = { command = "uv sync --frozen --no-dev", description = "Install dependencies as specified in lockfile, excluding dev dependencies" }
+upgrade-install = { command = "uv sync --no-dev --upgrade --refresh", description = "Upgrade and refresh installation of non-dev dependencies" }
+dev-install = { command = "uv sync --dev --all-extras", description = "Install all dependencies including dev and extras" }
+upgrade-dev-install = { command = "uv sync --dev --all-extras --upgrade --refresh", description = "Upgrade and refresh installation of all dependencies including dev and extras" }
+dev-migrate = { command = [
+  "echo 'Running migrations...'",
+  "uv run pht-migrate migrate",
+  "echo 'Running integration tests migrations...'",
+  "POSTGRES_DB=pht__integration_tests uv run pht-migrate migrate",
+  "echo 'Running functional tests migrations and seeds...'",
+  "POSTGRES_DB=pht__functional_tests uv run pht-migrate migrate:refresh --seed",
+], description = "Run migrations and seeds for functional tests database" }
+dev-migrate-refresh-seed = { command = [
+  "echo 'Running migrations and seeds...'",
+  "uv run pht-migrate migrate:refresh --seed",
+], description = "Run migrations and seeds for current database" }
+code-formatter = { command = "uv run ruff format pht_migrate", description = "Format code with ruff" }
+security-analysis = { command = ["security-analysis:licenses", "security-analysis:vulnerabilities"], description = "Run all security analysis checks" }
+"security-analysis:licenses" = { command = "uv run pip-licenses", description = "Check third-party dependencies licenses using pip-licenses" }
+"security-analysis:vulnerabilities" = { command = "uv run bandit -r -c pyproject.toml pht_migrate", description = "Scan code for security vulnerabilities using bandit" }
+static-analysis = { command = ["static-analysis:linter", "static-analysis:types"], description = "Run all static analysis checks" }
+"static-analysis:linter" = { command = "uv run ruff check pht_migrate", description = "Run linter checks using ruff" }
+"static-analysis:types" = { command = "uv run ty check pht_migrate", description = "Run type checks using ty" }
+complexity = { command = ["complexity:visibility", "complexity:enforcement"], description = "Run complexity analysis and enforcement" }
+"complexity:visibility" = { command = ["echo 'No complexity visibility'", "echo 'No complexity maintainability'"], description = "Show cyclomatic complexity and maintainability metrics using radon" }
+"complexity:enforcement" = { command = "echo 'No complexity enforcement'", description = "Ensure code complexity stays within allowed limits using xenon" }
+test = { command = "echo 'No tests'", description = "Run all tests with pytest" }
+unit-tests = { command = "echo 'No unit tests'", description = "Run unit tests with pytest" }
+integration-tests = { command = "echo 'No integration tests'", description = "Run integration tests with pytest" }
+functional-tests = { command = "echo 'No functional tests'", description = "Run functional tests with pytest" }
+coverage = { command = "echo 'No coverage'", description = "Run tests with coverage report in HTML using pytest" }
+clean = { command = """python -c "import shutil, glob; [shutil.rmtree(p, ignore_errors=True) for pattern in ['build', 'dist', '*.egg-info', '**/__pycache__'] for p in glob.glob(pattern, recursive=True)]" """, description = "Remove build artifacts and cache directories" } 
+
+[project.scripts]
+pht-migrate = "pht_migrate.main:main"

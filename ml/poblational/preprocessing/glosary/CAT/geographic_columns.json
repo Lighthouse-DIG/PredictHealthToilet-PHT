@@ -1,0 +1,14 @@
+{
+    "cat_geo_codes": {
+        "state_fips": "int",
+        "county_fips": "int",
+        "NAME_PRO": "str",
+        "NAME_COM": "str",
+        "NAME_MUN": "str"        
+    },
+    "weather_stations": {
+        "state_fips": "int",
+        "county_fips": "int",
+        "CODI_ESTACIO": "str"
+    }
+}

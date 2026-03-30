@@ -1,0 +1,27 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: Register Inference Pipeline
+description: Register Inference results in the BBDD.
+inputs:
+  poblational_dehydration_predictions_file:
+    type: uri_file
+jobs:
+  get_api_token_step:
+    type: command
+    component: ./get_api_token_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    # The input for this step is the predictions file generated in the inference step of the main pipeline, as a flag when inference is completed.
+    inputs:
+      poblational_dehydration_predictions_file: ${{parent.inputs.poblational_dehydration_predictions_file}}
+
+  register_inference_in_bbdd:
+    type: command
+    component: ./register_inference_in_bbdd_component.yml
+    compute: azureml:cluster-hpe
+    identity:
+      type: user_identity
+    inputs:
+      wsc_api_token_response: ${{parent.jobs.get_api_token_step.outputs.wsc_api_token_response}}
+      poblational_dehydration_predictions_file: ${{parent.inputs.poblational_dehydration_predictions_file}}

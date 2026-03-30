@@ -1,0 +1,21 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: standard_normal_variable
+display_name: Standard Normal Variable
+version: 5
+type: command
+description: Computes standard normal variable data.
+inputs:
+  filtered_change_point_file:
+    type: uri_file
+ 
+outputs:
+  standard_normal_variable_file:
+    type: uri_file
+code: ../../../preprocessing
+environment:
+  build:
+    path: ../../../../docker-context/data_preprocessing_biomarkers
+command: >-
+  python -m urine.standard_normal_variable
+  --input_filtered_change_point_file ${{inputs.filtered_change_point_file}}
+  --output_standard_normal_variable_path ${{outputs.standard_normal_variable_file}}

@@ -1,0 +1,35 @@
+{
+    "total_hri": {
+        "state_tot_hri_agg": "int",
+        "state_tot_hri_0_to_4_fem": "int",
+        "state_tot_hri_0_to_4_male": "int",
+        "state_tot_hri_5_to_14_fem": "int",
+        "state_tot_hri_5_to_14_male": "int",
+        "state_tot_hri_15_to_34_fem": "int",
+        "state_tot_hri_15_to_34_male": "int",
+        "state_tot_hri_35_to_64_fem": "int",
+        "state_tot_hri_35_to_64_male": "int",
+        "state_tot_hri_>=_65_fem": "int",
+        "state_tot_hri_>=_65_male": "int"
+    },
+    "generated_columns": {
+        "county_tot_hri_agg": "int",
+        "county_tot_hri_fem_agg": "int",
+        "county_tot_hri_male_agg": "int",
+        "county_tot_hri_over_65_fem": "int",
+        "county_tot_hri_over_65_male": "int",
+        "county_tot_hri_18_to_65_male": "int",
+        "county_tot_hri_18_to_65_fem": "int",
+        "county_tot_hri_under_18_fem": "int",
+        "county_tot_hri_under_18_male": "int",
+        "weekly_county_tot_hri_agg": "int",
+        "weekly_county_tot_hri_male_agg": "int",
+        "weekly_county_tot_hri_fem_agg": "int",
+        "weekly_county_tot_hri_under_18_male": "int",
+        "weekly_county_tot_hri_18_to_65_male": "int",
+        "weekly_county_tot_hri_over_65_male": "int",
+        "weekly_county_tot_hri_under_18_fem": "int",
+        "weekly_county_tot_hri_18_to_65_fem": "int",
+        "weekly_county_tot_hri_over_65_fem": "int"
+    }
+}

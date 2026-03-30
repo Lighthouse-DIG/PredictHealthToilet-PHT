@@ -1,0 +1,50 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: inference_preprocess_pipeline
+display_name: Inference preprocess Pipeline
+version: 2
+type: pipeline
+description: Wrapper pipeline that runs the inference preprocess components.
+
+inputs:
+  cat_geographic_data_folder: 
+    type: uri_folder
+  cat_demographic_data_folder: 
+    type: uri_folder
+  cat_climate_data_folder: 
+    type: uri_folder
+outputs:
+  updated_climate_folder:
+    type: uri_folder
+  inference_processed_data_folder:
+    type: uri_folder
+  processed_inference_full_data:
+    type: uri_file
+
+jobs:
+  request_climate_predictions_step:
+    type: pipeline
+    component: ./CAT/generate_inference_data_pipeline.yml
+    inputs:
+      geographic_data_folder: ${{parent.inputs.cat_geographic_data_folder}}
+      demographic_data_folder: ${{parent.inputs.cat_demographic_data_folder}}
+      climate_data_folder: ${{parent.inputs.cat_climate_data_folder}}
+    outputs:
+      updated_climate_folder: ${{parent.outputs.updated_climate_folder}}
+
+  prepare_inference_data_step:
+    type: command
+    component: ./prepare_inference_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      inference_full_data_df: ${{parent.jobs.request_climate_predictions_step.outputs.inference_full_data_df}}
+    outputs:
+      processed_inference_full_data: ${{parent.outputs.processed_inference_full_data}}
+
+  gather_inference_data_step:
+    type: command
+    component: ./gather_inference_data_component.yml
+    compute: azureml:cluster-hpe
+    inputs:
+      processed_inference_full_data: ${{parent.jobs.prepare_inference_data_step.outputs.processed_inference_full_data}}
+    outputs:
+      inference_processed_data_folder: ${{parent.outputs.inference_processed_data_folder}}

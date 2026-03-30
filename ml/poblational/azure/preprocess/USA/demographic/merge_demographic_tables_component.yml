@@ -1,0 +1,34 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: merge_demographic_tables
+display_name: Merge Demographic Tables
+version: 1
+type: command
+description: Merges multiple demographic data tables into a single comprehensive table.
+inputs:
+  census_data_file:
+    type: uri_file
+  economical_data_file:
+    type: uri_file
+  #private_insurance_data_file:
+  #  type: uri_file
+  #public_insurance_data_file:
+  #  type: uri_file
+outputs:
+  merged_demographic_table_file:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m USA.demographic.merge_demographic_tables
+  --census_data_file ${{inputs.census_data_file}}
+  --economical_data_file ${{inputs.economical_data_file}}
+  --output_file ${{outputs.merged_demographic_table_file}}
+
+#  python -m USA.demographic.merge_demographic_tables
+#  --census_data_file ${{inputs.census_data_file}}
+#  --economical_data_file ${{inputs.economical_data_file}}
+#  --private_insurance_data_file ${{inputs.private_insurance_data_file}}
+#  --public_insurance_data_file ${{inputs.public_insurance_data_file}}
+#  --output_file ${{outputs.merged_demographic_table_file}}

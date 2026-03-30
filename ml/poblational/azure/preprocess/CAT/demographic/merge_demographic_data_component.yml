@@ -1,0 +1,23 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: merge_demographic_data
+display_name: Merge Demographic Tables
+version: 1
+type: command
+description: Merges multiple demographic data tables into a single comprehensive table.
+inputs:
+  cat_census_file:
+    type: uri_file
+  cat_economic_file:
+    type: uri_file
+outputs:
+  cat_demographic_data:
+    type: uri_file
+code: ../../../../preprocessing
+environment:
+  build:
+    path: ../../../../../docker-context/poblational
+command: >-
+  python -m CAT.demographic.merge_demographic_data
+  --cat_census_table ${{inputs.cat_census_file}}
+  --cat_economic_table ${{inputs.cat_economic_file}}
+  --output_file ${{outputs.cat_demographic_data}}

@@ -1,0 +1,38 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: feature_engineering
+display_name: Feature Engineering
+version: 1
+type: command
+
+inputs:
+  processed_usa_full_data:
+    type: uri_file
+  processed_cat_full_data:
+    type: uri_file
+  start_month:
+    type: integer
+    default: 6
+  end_month:
+    type: integer
+    default: 9
+outputs:
+  usa_train_data:
+    type: uri_file
+  cat_test_data:
+    type: uri_file
+
+# If a simple environment wants to be used:
+# environment: azureml://registries/azureml/environments/sklearn-1.5/labels/latest
+environment: 
+  build:
+    path: ../../../../docker-context/poblational
+code: ../../../feature_engineering/boosting
+command: >-
+  python feature_engineering.py
+  --train_data ${{inputs.processed_usa_full_data}}
+  --test_data ${{inputs.processed_cat_full_data}}
+  --start_month ${{inputs.start_month}}
+  --end_month ${{inputs.end_month}}
+  --usa_train_data ${{outputs.usa_train_data}}
+  --cat_test_data ${{outputs.cat_test_data}}
+  
